@@ -44,7 +44,7 @@
     .neon-bar-fill {
       background: linear-gradient(90deg, #7e22ce, #a855f7, #e879f9);
       box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .rune-ring {
       border: 2px dashed rgba(192, 132, 252, 0.65);
@@ -76,24 +76,27 @@
         <span id="aiModelBadge" class="text-[11px] font-hud px-2.5 py-1 rounded-full bg-fuchsia-950/70 border border-fuchsia-500/30 text-fuchsia-200">
           🤖 AI: gemini-3.5-flash-lite
         </span>
+        <span class="text-[11px] font-hud px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300">
+          🔒 Anti-Bias Test-Locked
+        </span>
       </div>
       <div class="flex gap-2">
         <button onclick="syncWithGAS(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-900/50 hover:bg-purple-700/60 border border-purple-400/40 transition">
           🔄 Sync Sheets
         </button>
         <button onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600/80 hover:bg-purple-500 border border-purple-300/50 shadow-lg shadow-purple-700/30 transition">
-          ⚙️ Sistem &amp; Model AI
+          ⚙️ Sistem &amp; Kalibrasi
         </button>
       </div>
     </div>
 
     <div class="py-2">
-      <p class="text-xs tracking-[0.35em] text-purple-300/80 font-hud uppercase">❖ ─── PLAYER AWAKENING CONSOLE ─── ❖</p>
+      <p class="text-xs tracking-[0.35em] text-purple-300/80 font-hud uppercase">❖ ─── OBJECTIVE AWAKENING CONSOLE ─── ❖</p>
       <h1 class="font-solo text-2xl sm:text-4xl font-extrabold tracking-wider text-white glow-title mt-1">
         SOLO LEVELING SYSTEM
       </h1>
       <p class="font-hud text-sm sm:text-base tracking-[0.25em] text-purple-300 uppercase mt-0.5">
-        PERSONAL ABILITY &amp; COMPETENCY GRAPH
+        TEST-LOCKED ABILITY &amp; COMPETENCY GRAPH
       </p>
     </div>
   </header>
@@ -103,7 +106,7 @@
     <!-- AVATAR & MBTI -->
     <div class="lg:col-span-4 sl-card p-5 flex flex-col justify-between">
       <div class="flex items-center gap-4">
-        <div onclick="openPsychModal()" class="cursor-pointer relative w-28 h-28 shrink-0 flex items-center justify-center group" title="Klik untuk ubah foto/profil">
+        <div onclick="openIdentityModal()" class="cursor-pointer relative w-28 h-28 shrink-0 flex items-center justify-center" title="Ubah Identitas & Foto">
           <div class="absolute inset-0 rounded-full rune-ring"></div>
           <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-purple-400 bg-gradient-to-b from-purple-900 via-indigo-950 to-black flex items-center justify-center shadow-inner">
             <img id="avatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
@@ -119,21 +122,23 @@
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between">
             <span class="text-xs font-hud uppercase tracking-widest text-purple-300/80">PLAYER</span>
-            <button onclick="openPsychModal()" class="text-xs text-purple-300 hover:text-white underline">Edit Profil</button>
+            <button onclick="openIdentityModal()" class="text-xs text-purple-300 hover:text-white underline">Edit Identitas</button>
           </div>
           <h2 id="playerName" class="font-solo text-xl font-bold text-white truncate">Shadow Scholar</h2>
           <p id="playerTitle" class="text-xs text-purple-300/80 truncate mb-2">Hunter Akademik &amp; Klinis</p>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-950/90 border border-purple-400/50">
             <span class="text-xs text-purple-300 font-hud">MBTI:</span>
-            <span id="mbtiBadge" class="font-hud font-bold text-base text-fuchsia-300 tracking-wider">INTJ-A</span>
+            <span id="mbtiBadge" class="font-hud font-bold text-sm text-fuchsia-300 tracking-wider">UNCALIBRATED</span>
           </div>
         </div>
       </div>
 
       <div class="mt-5 pt-4 border-t border-purple-500/20 space-y-2.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-hud uppercase tracking-widest text-purple-300">COGNITIVE ARCHETYPE (MBTI)</span>
-          <button onclick="openPsychModal()" class="text-[11px] px-2 py-0.5 rounded bg-purple-800/50 border border-purple-400/30 hover:bg-purple-700/60">Atur MBTI / IQ / EQ</button>
+        <div class="flex justify-between items-center gap-2">
+          <span class="text-xs font-hud uppercase tracking-widest text-purple-300">COGNITIVE ARCHETYPE (5 POROS)</span>
+          <button onclick="launchPsychExam('MBTI')" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 border border-purple-300/40 text-white shadow">
+            🎭 Tes MBTI (20 Soal)
+          </button>
         </div>
         <div id="mbtiBars" class="space-y-2 text-xs font-hud"></div>
       </div>
@@ -144,11 +149,11 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h3 class="font-solo text-base sm:text-lg font-bold text-purple-100 tracking-wide">ABILITY RADAR GRAPH</h3>
-          <p class="text-xs text-purple-300/75">Peta visual penguasaan psikometrik, keperawatan, perkuliahan, dan sertifikasi</p>
+          <p class="text-xs text-purple-300/75">Seluruh titik jaring bergerak murni berdasarkan hasil tes objektif di PWA atau Bot Telegram</p>
         </div>
         <div class="flex flex-wrap gap-1.5" id="radarTabs">
           <button onclick="switchRadar('OVERVIEW')" data-tab="OVERVIEW" class="tab-btn active text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Overview</button>
-          <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">MBTI/IQ/EQ</button>
+          <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">MBTI/IQ/EQ/AQ</button>
           <button onclick="switchRadar('KULIAH')" data-tab="KULIAH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">10 Mata Kuliah</button>
           <button onclick="switchRadar('PK')" data-tab="PK" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">PK 1–5</button>
           <button onclick="switchRadar('TAMBAHAN')" data-tab="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Bidang Tambahan</button>
@@ -160,52 +165,68 @@
     </div>
   </section>
 
-  <!-- BARIS TENGAH: CHARACTER STATS (IQ/EQ/AQ) + SKILL TREE MASTERY -->
+  <!-- BARIS TENGAH: TEST-LOCKED PSYCHOMETRICS (IQ/EQ/AQ) + SKILL TREE -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
     <div class="lg:col-span-4 space-y-5">
       <div class="sl-card p-5 space-y-4">
         <div class="flex justify-between items-center border-b border-purple-500/20 pb-2">
-          <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">CHARACTER &amp; PSYCHOMETRICS</h3>
+          <div>
+            <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">PSYCHOMETRIC INDICES</h3>
+            <p class="text-[11px] text-purple-300/70">Kalibrasi Moving Average • Anti-Input Manual</p>
+          </div>
           <span id="levelText" class="font-hud font-bold text-lg text-fuchsia-300">LV. 1</span>
         </div>
 
+        <!-- XP -->
         <div>
           <div class="flex justify-between text-xs font-hud mb-1">
             <span class="text-purple-300">EXPERIENCE (XP)</span>
             <span id="xpText" class="text-purple-100">0 / 300 XP</span>
           </div>
-          <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="xpBar" class="h-full neon-bar-fill" style="width: 5%"></div>
+          <div class="h-2 rounded-full neon-bar-bg overflow-hidden">
+            <div id="xpBar" class="h-full neon-bar-fill" style="width: 3%"></div>
           </div>
         </div>
 
-        <div>
-          <div class="flex justify-between text-xs font-hud mb-1">
-            <span class="text-purple-200 font-semibold">🧠 IQ (Intelligence Quotient)</span>
-            <span id="iqText" class="text-fuchsia-300 font-bold">122 / 160</span>
+        <!-- IQ -->
+        <div class="pt-1">
+          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+            <span class="text-purple-200 font-semibold">🧩 IQ (Logika + Timer)</span>
+            <div class="flex items-center gap-2">
+              <span id="iqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
+              <button onclick="launchPsychExam('IQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes IQ</button>
+            </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="iqBar" class="h-full neon-bar-fill" style="width: 76%"></div>
+            <div id="iqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
           </div>
         </div>
 
+        <!-- EQ -->
         <div>
-          <div class="flex justify-between text-xs font-hud mb-1">
-            <span class="text-purple-200 font-semibold">💜 EQ (Emotional Quotient)</span>
-            <span id="eqText" class="text-fuchsia-300 font-bold">116 / 160</span>
+          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+            <span class="text-purple-200 font-semibold">💜 EQ (Situasional SJT)</span>
+            <div class="flex items-center gap-2">
+              <span id="eqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
+              <button onclick="launchPsychExam('EQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes EQ</button>
+            </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="eqBar" class="h-full neon-bar-fill" style="width: 72%"></div>
+            <div id="eqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
           </div>
         </div>
 
+        <!-- AQ -->
         <div>
-          <div class="flex justify-between text-xs font-hud mb-1">
-            <span class="text-purple-200 font-semibold">🔥 AQ (Analytical &amp; Adversity)</span>
-            <span id="aqText" class="text-fuchsia-300 font-bold">118 / 160</span>
+          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+            <span class="text-purple-200 font-semibold">🔥 AQ (Ketahanan CORE)</span>
+            <div class="flex items-center gap-2">
+              <span id="aqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
+              <button onclick="launchPsychExam('AQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes AQ</button>
+            </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="aqBar" class="h-full neon-bar-fill" style="width: 74%"></div>
+            <div id="aqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
           </div>
         </div>
       </div>
@@ -222,12 +243,12 @@
       </div>
     </div>
 
-    <!-- DAFTAR BIDANG -->
+    <!-- SKILL TREE -->
     <div class="lg:col-span-8 sl-card p-5 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-3 mb-4">
         <div>
           <h3 class="font-solo text-base font-bold text-purple-100">SKILL TREE &amp; CURRICULUM MASTERY</h3>
-          <p class="text-xs text-purple-300/75">Klik bidang untuk membuka sub-kompetensi, baca modul AI Lite, atau mulai tes</p>
+          <p class="text-xs text-purple-300/75">Klik bidang untuk mempelajari modul AI atau menempuh ujian validasi sub-kompetensi</p>
         </div>
         <div class="flex gap-1.5" id="listTabs">
           <button onclick="switchListGroup('KULIAH')" data-lgroup="KULIAH" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">🎓 10 Mata Kuliah</button>
@@ -263,14 +284,40 @@
 
     <div class="lg:col-span-7 sl-card p-5">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">QUEST &amp; TELEGRAM EXAM LOGS</h3>
+        <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">QUEST &amp; OBJECTIVE CALIBRATION LOGS</h3>
         <span class="text-xs font-hud text-purple-300/80">Sinkron Dua Arah (Telegram ⇄ PWA)</span>
       </div>
       <div id="questLogs" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
     </div>
   </section>
 
-  <!-- MODAL SUB-KOMPETENSI -->
+  <!-- MODAL RUANG UJIAN PSIKOMETRIK OBJEKTIF (SATU SOAL PER LAYAR + TIMER) -->
+  <div id="psychExamModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="sl-card max-w-2xl w-full p-5 sm:p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-purple-500/30 pb-3">
+        <div>
+          <p id="pExamBadge" class="text-xs font-hud uppercase tracking-widest text-fuchsia-300">SYSTEM CALIBRATION CHAMBER</p>
+          <h3 id="pExamTitle" class="font-solo text-base sm:text-lg font-bold text-white">Menyiapkan Instrumen...</h3>
+        </div>
+        <button onclick="abortPsychExam()" class="text-xs px-2.5 py-1 rounded bg-rose-950/70 border border-rose-500/40 text-rose-300 hover:text-white">Batalkan</button>
+      </div>
+
+      <!-- Timer Bar -->
+      <div id="pTimerWrap" class="hidden space-y-1">
+        <div class="flex justify-between text-xs font-hud">
+          <span id="pProgressTxt" class="text-purple-200 font-semibold">SOAL 1 / 12</span>
+          <span id="pTimerTxt" class="text-amber-300 font-bold">⏱️ 45d</span>
+        </div>
+        <div class="h-2 rounded-full bg-purple-950 overflow-hidden border border-purple-500/30">
+          <div id="pTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-fuchsia-400 to-rose-500 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div id="pExamBody" class="py-3 text-sm space-y-3 min-h-[180px] flex flex-col justify-center"></div>
+    </div>
+  </div>
+
+  <!-- MODAL SUB-KOMPETENSI AKADEMIK / PK -->
   <div id="subModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-3xl w-full max-h-[90vh] flex flex-col p-5">
       <div class="flex justify-between items-start border-b border-purple-500/30 pb-3">
@@ -284,85 +331,47 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT PROFIL, AVATAR, MBTI, IQ, EQ -->
-  <div id="psychModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="sl-card max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 space-y-4">
+  <!-- MODAL EDIT IDENTITAS SAJA (TANPA INPUT SKOR PSIKOMETRIK) -->
+  <div id="identityModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="sl-card max-w-md w-full p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
-        <h3 class="font-solo text-base font-bold text-white">PROFIL KARAKTER, MBTI, IQ &amp; EQ</h3>
-        <button onclick="closePsychModal()" class="text-purple-300 hover:text-white">✕</button>
+        <h3 class="font-solo text-base font-bold text-white">IDENTITAS KARAKTER</h3>
+        <button onclick="closeIdentityModal()" class="text-purple-300 hover:text-white">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-3 text-xs">
+      <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200">
+        🔒 <b>Mode Anti-Bias Aktif:</b> Skor MBTI, IQ, EQ, dan AQ tidak dapat diisi manual dan hanya berubah berdasarkan hasil evaluasi objektif.
+      </div>
+      <div class="space-y-3 text-xs">
         <div>
           <label class="block text-purple-300 mb-1">Nama Karakter</label>
-          <input id="inpName" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
+          <input id="inpName" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
         </div>
         <div>
           <label class="block text-purple-300 mb-1">Title / Gelar</label>
-          <input id="inpTitle" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
+          <input id="inpTitle" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
         </div>
-        <div class="col-span-2">
-          <label class="block text-purple-300 mb-1">Foto Profil / Avatar (Pilih Gambar atau URL)</label>
+        <div>
+          <label class="block text-purple-300 mb-1">Foto Profil / Avatar</label>
           <div class="flex gap-2">
-            <input id="inpAvatarUrl" type="text" placeholder="URL gambar atau pilih file di samping..." class="flex-1 bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
-            <label class="cursor-pointer px-3 py-1.5 rounded bg-purple-800/70 hover:bg-purple-700 border border-purple-400/40 text-white shrink-0">
-              📷 Pilih File
+            <input id="inpAvatarUrl" type="text" placeholder="URL gambar atau unggah file..." class="flex-1 bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
+            <label class="cursor-pointer px-3 py-2 rounded bg-purple-800/70 hover:bg-purple-700 border border-purple-400/40 text-white shrink-0">
+              📷 File
               <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </label>
           </div>
         </div>
-        <div>
-          <label class="block text-purple-300 mb-1">Skor IQ</label>
-          <input id="inpIQ" type="number" min="60" max="190" class="w-full bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
-        </div>
-        <div>
-          <label class="block text-purple-300 mb-1">Skor EQ</label>
-          <input id="inpEQ" type="number" min="60" max="190" class="w-full bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
-        </div>
-        <div>
-          <label class="block text-purple-300 mb-1">Skor AQ (Analitis/Adversity)</label>
-          <input id="inpAQ" type="number" min="60" max="190" class="w-full bg-black/50 border border-purple-500/40 rounded px-2.5 py-1.5 text-white" />
-        </div>
-        <div>
-          <label class="block text-purple-300 mb-1">Varian MBTI (A / T)</label>
-          <select id="inpVariant" onchange="previewMbti()" class="w-full bg-black/80 border border-purple-500/40 rounded px-2.5 py-1.5 text-white">
-            <option value="A">A (Assertive)</option>
-            <option value="T">T (Turbulent)</option>
-          </select>
-        </div>
       </div>
-
-      <div class="space-y-2 text-xs pt-2 border-t border-purple-500/20">
-        <p class="font-hud uppercase tracking-wider text-purple-300">Dominasi 4 Poros Kognitif MBTI:</p>
-        <div>
-          <div class="flex justify-between"><span>Extravert (E)</span><span id="lblIE"></span><span>Introvert (I)</span></div>
-          <input id="rngI" type="range" min="0" max="100" class="w-full accent-purple-500" oninput="previewMbti()" />
-        </div>
-        <div>
-          <div class="flex justify-between"><span>Observant / Sensing (S)</span><span id="lblNS"></span><span>Intuitive (N)</span></div>
-          <input id="rngN" type="range" min="0" max="100" class="w-full accent-purple-500" oninput="previewMbti()" />
-        </div>
-        <div>
-          <div class="flex justify-between"><span>Feeling (F)</span><span id="lblTF"></span><span>Thinking (T)</span></div>
-          <input id="rngT" type="range" min="0" max="100" class="w-full accent-purple-500" oninput="previewMbti()" />
-        </div>
-        <div>
-          <div class="flex justify-between"><span>Prospecting (P)</span><span id="lblJP"></span><span>Judging (J)</span></div>
-          <input id="rngJ" type="range" min="0" max="100" class="w-full accent-purple-500" oninput="previewMbti()" />
-        </div>
-        <p class="text-center font-hud text-base text-fuchsia-300 font-bold pt-1">Tipe Aktif: <span id="mbtiPreview">INTJ-A</span></p>
-      </div>
-
-      <button onclick="savePsychometrics()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-purple-600 hover:bg-purple-500 text-white">
-        💾 Simpan Perubahan Profil
+      <button onclick="saveIdentityOnly()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-purple-600 hover:bg-purple-500 text-white">
+        💾 Simpan Identitas
       </button>
     </div>
   </div>
 
-  <!-- MODAL KONFIGURASI GAS & MODEL GEMINI LITE -->
+  <!-- MODAL KONFIGURASI GAS, MODEL LITE, & RESET KALIBRASI -->
   <div id="configModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-lg w-full p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
-        <h3 class="font-solo text-base font-bold text-white">KONEKSI GAS &amp; MODEL GEMINI LITE</h3>
+        <h3 class="font-solo text-base font-bold text-white">SISTEM, MODEL AI &amp; RESET KALIBRASI</h3>
         <button onclick="closeConfigModal()" class="text-purple-300 hover:text-white">✕</button>
       </div>
       <div class="space-y-3 text-xs">
@@ -371,89 +380,62 @@
           <input id="cfgGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-black/60 border border-purple-500/40 rounded px-3 py-2 text-white" />
         </div>
         <div>
-          <label class="block text-purple-300 mb-1">PIN Keamanan Aplikasi (Samakan dengan <code>APP_SECRET_PIN</code> di GAS)</label>
+          <label class="block text-purple-300 mb-1">PIN Keamanan Aplikasi (Opsional)</label>
           <input id="cfgPin" type="password" placeholder="Kosongkan jika tidak dipakai" class="w-full bg-black/60 border border-purple-500/40 rounded px-3 py-2 text-white" />
         </div>
         <div>
-          <label class="block text-purple-300 mb-1">Model Utama Gemini AI (Otomatis Failover jika Server Padat)</label>
+          <label class="block text-purple-300 mb-1">Model Utama Gemini AI</label>
           <select id="cfgModel" class="w-full bg-black/80 border border-purple-500/40 rounded px-3 py-2 text-white">
             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Direkomendasikan — Cepat &amp; Stabil)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Alternatif Lite Ringan)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Alternatif Lite)</option>
             <option value="gemini-3.7-flash">gemini-3.7-flash (Flash Generasi Baru)</option>
             <option value="gemini-3.5-flash">gemini-3.5-flash (Flash Standar)</option>
           </select>
         </div>
       </div>
       <button onclick="saveConfigAndSync()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">
-        🔗 Simpan &amp; Sinkronkan Sekarang
+        🔗 Simpan &amp; Sinkronkan
       </button>
+
+      <div class="pt-3 border-t border-purple-500/20">
+        <button onclick="resetPsychToZero()" class="w-full py-2 rounded-lg text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-rose-200">
+          🧹 Reset Skor Lama (MBTI/IQ/EQ/AQ) ke 0 / UNCALIBRATED
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
+    // BASELINE MURNI 0 / UNCALIBRATED (BEBAS BIAS AWAL)
     const DEFAULT_DATA = {
       profile: {
         player_name: 'Shadow Scholar', player_title: 'Hunter Akademik & Klinis',
         level: 1, xp: 0, skill_points: 0, rank: 'E',
-        mbti_type: 'INTJ-A', mbti_i: 74, mbti_n: 78, mbti_t: 72, mbti_j: 80, mbti_variant: 'A',
-        iq_score: 122, eq_score: 116, aq_score: 118, avatar_url: '',
+        mbti_type: 'UNCALIBRATED', mbti_i: 0, mbti_n: 0, mbti_t: 0, mbti_j: 0, mbti_a: 0, mbti_variant: '', mbti_tests_count: 0,
+        iq_score: 0, iq_tests_count: 0,
+        eq_score: 0, eq_tests_count: 0,
+        aq_score: 0, aq_tests_count: 0,
+        avatar_url: '',
         active_ai_model: 'gemini-3.5-flash-lite', configured_ai_model: 'gemini-3.5-flash-lite'
       },
-      domains: [
-        { id_bidang: 'PK1', grup: 'PK', nama_bidang: 'Keperawatan PK 1 (Novice - Clinical I)', label_pendek: 'PK 1', icon: '🩺', skor_rata: 0, subs: [
-          { id_sub: 'PK1_1', nama_sub: 'Asuhan Keperawatan Dasar & Pengkajian Awal', skor: 0, lulus: false },
-          { id_sub: 'PK1_2', nama_sub: 'Sasaran Keselamatan Pasien (SKP)', skor: 0, lulus: false },
-          { id_sub: 'PK1_3', nama_sub: 'Pencegahan & Pengendalian Infeksi (PPI Dasar)', skor: 0, lulus: false },
-          { id_sub: 'PK1_4', nama_sub: 'Dokumentasi Keperawatan Standar (SDKI/SLKI/SIKI)', skor: 0, lulus: false }
-        ]},
-        { id_bidang: 'PK2', grup: 'PK', nama_bidang: 'Keperawatan PK 2 (Advance Beginner - II)', label_pendek: 'PK 2', icon: '💉', skor_rata: 0, subs: [
-          { id_sub: 'PK2_1', nama_sub: 'Asuhan Pasien Kasus Kompleks Dasar', skor: 0, lulus: false },
-          { id_sub: 'PK2_2', nama_sub: 'Kolaborasi Interprofesional & Komunikasi SBAR', skor: 0, lulus: false },
-          { id_sub: 'PK2_3', nama_sub: 'Manajemen Nyeri & Kegawatdaruratan Dasar', skor: 0, lulus: false },
-          { id_sub: 'PK2_4', nama_sub: 'Edukasi Kesehatan Pasien & Keluarga', skor: 0, lulus: false }
-        ]},
-        { id_bidang: 'PK3', grup: 'PK', nama_bidang: 'Keperawatan PK 3 (Competent - III)', label_pendek: 'PK 3', icon: '🏥', skor_rata: 0, subs: [
-          { id_sub: 'PK3_1', nama_sub: 'Keperawatan Kritis & Area Spesialistik', skor: 0, lulus: false },
-          { id_sub: 'PK3_2', nama_sub: 'Preseptorsip & Bimbingan Klinik PK 1–2', skor: 0, lulus: false },
-          { id_sub: 'PK3_3', nama_sub: 'Audit Mutu & Indikator Klinis Keperawatan', skor: 0, lulus: false },
-          { id_sub: 'PK3_4', nama_sub: 'Pengambilan Keputusan Etik & Klinis Lanjut', skor: 0, lulus: false }
-        ]},
-        { id_bidang: 'PK4', grup: 'PK', nama_bidang: 'Keperawatan PK 4 (Proficient Spesialis - IV)', label_pendek: 'PK 4', icon: '⚕️', skor_rata: 0, subs: [
-          { id_sub: 'PK4_1', nama_sub: 'Evidence-Based Nursing (EBN) Terapan', skor: 0, lulus: false },
-          { id_sub: 'PK4_2', nama_sub: 'Konsultasi Asuhan Keperawatan Spesialistik', skor: 0, lulus: false },
-          { id_sub: 'PK4_3', nama_sub: 'Manajemen Risiko Klinis & Grading Insiden', skor: 0, lulus: false },
-          { id_sub: 'PK4_4', nama_sub: 'Inovasi Pelayanan & Pengembangan SPO', skor: 0, lulus: false }
-        ]},
-        { id_bidang: 'PK5', grup: 'PK', nama_bidang: 'Keperawatan PK 5 (Expert Consultant - V)', label_pendek: 'PK 5', icon: '👑', skor_rata: 0, subs: [
-          { id_sub: 'PK5_1', nama_sub: 'Riset Klinis Translasional Keperawatan', skor: 0, lulus: false },
-          { id_sub: 'PK5_2', nama_sub: 'Kepemimpinan & Kebijakan Strategis Rumah Sakit', skor: 0, lulus: false },
-          { id_sub: 'PK5_3', nama_sub: 'Supervisi Puncak & Penjaminan Standar Profesi', skor: 0, lulus: false },
-          { id_sub: 'PK5_4', nama_sub: 'Pengembangan Model Asuhan Tingkat Nasional', skor: 0, lulus: false }
-        ]},
-        { id_bidang: 'MK01', grup: 'KULIAH', nama_bidang: 'Teknologi Kesehatan Lingkungan', label_pendek: 'Tek. Kesling', icon: '🌿', skor_rata: 0, subs: [{ id_sub: 'MK01_1', nama_sub: 'Pengolahan Air Bersih & Air Limbah Domestik/Medis', skor: 0, lulus: false }, { id_sub: 'MK01_2', nama_sub: 'Pengendalian Pencemaran Udara & Vektor', skor: 0, lulus: false }, { id_sub: 'MK01_3', nama_sub: 'Pengelolaan Limbah Padat & B3 Fasyankes', skor: 0, lulus: false }, { id_sub: 'MK01_4', nama_sub: 'Teknologi Sanitasi Tepat Guna', skor: 0, lulus: false }] },
-        { id_bidang: 'MK02', grup: 'KULIAH', nama_bidang: 'Gender dan Layanan Kesehatan Reproduksi', label_pendek: 'Gender & Kespro', icon: '🧬', skor_rata: 0, subs: [{ id_sub: 'MK02_1', nama_sub: 'Analisis Kesetaraan Gender dalam Layanan Kesehatan', skor: 0, lulus: false }, { id_sub: 'MK02_2', nama_sub: 'Kesehatan Maternal, Neonatal & Safe Motherhood', skor: 0, lulus: false }, { id_sub: 'MK02_3', nama_sub: 'Hak Kesehatan Seksual & Reproduksi Remaja', skor: 0, lulus: false }, { id_sub: 'MK02_4', nama_sub: 'Pencegahan Kekerasan Berbasis Gender (KBG)', skor: 0, lulus: false }] },
-        { id_bidang: 'MK03', grup: 'KULIAH', nama_bidang: 'Manajemen Bencana dan KLB', label_pendek: 'Bencana & KLB', icon: '🚨', skor_rata: 0, subs: [{ id_sub: 'MK03_1', nama_sub: 'Siklus Manajemen Bencana & HVA', skor: 0, lulus: false }, { id_sub: 'MK03_2', nama_sub: 'Rapid Health Assessment (RHA) Lokasi Bencana', skor: 0, lulus: false }, { id_sub: 'MK03_3', nama_sub: 'Sistem Kewaspadaan Dini & Penanggulangan KLB', skor: 0, lulus: false }, { id_sub: 'MK03_4', nama_sub: 'Manajemen Pengungsian, WASH & Logistik Medis', skor: 0, lulus: false }] },
-        { id_bidang: 'MK04', grup: 'KULIAH', nama_bidang: 'Metodologi Penelitian', label_pendek: 'Metodologi Riset', icon: '🔬', skor_rata: 0, subs: [{ id_sub: 'MK04_1', nama_sub: 'Perumusan Masalah, Tujuan & Kerangka Konsep', skor: 0, lulus: false }, { id_sub: 'MK04_2', nama_sub: 'Desain Studi Epidemiologi', skor: 0, lulus: false }, { id_sub: 'MK04_3', nama_sub: 'Teknik Sampling & Perhitungan Besar Sampel', skor: 0, lulus: false }, { id_sub: 'MK04_4', nama_sub: 'Validitas, Reliabilitas Instrumen & Etik Penelitian', skor: 0, lulus: false }] },
-        { id_bidang: 'MK05', grup: 'KULIAH', nama_bidang: 'Surveilans Kesehatan Masyarakat', label_pendek: 'Surveilans Kesmas', icon: '📡', skor_rata: 0, subs: [{ id_sub: 'MK05_1', nama_sub: 'Desain & Penyelenggaraan Surveilans Epidemiologi', skor: 0, lulus: false }, { id_sub: 'MK05_2', nama_sub: 'Pengumpulan, Pengolahan & Interpretasi Tren Penyakit', skor: 0, lulus: false }, { id_sub: 'MK05_3', nama_sub: 'Deteksi Dini Sinyal KLB (SKDR)', skor: 0, lulus: false }, { id_sub: 'MK05_4', nama_sub: 'Evaluasi Atribut Sistem Surveilans', skor: 0, lulus: false }] },
-        { id_bidang: 'MK06', grup: 'KULIAH', nama_bidang: 'Penilaian Status Gizi', label_pendek: 'Status Gizi', icon: '🥗', skor_rata: 0, subs: [{ id_sub: 'MK06_1', nama_sub: 'Antropometri Gizi & Standar Z-Score WHO', skor: 0, lulus: false }, { id_sub: 'MK06_2', nama_sub: 'Penilaian Status Gizi Biokimia & Klinis', skor: 0, lulus: false }, { id_sub: 'MK06_3', nama_sub: 'Survei Konsumsi Pangan (Recall 24 Jam, FFQ & AKG)', skor: 0, lulus: false }, { id_sub: 'MK06_4', nama_sub: 'Analisis Masalah Gizi Masyarakat', skor: 0, lulus: false }] },
-        { id_bidang: 'MK07', grup: 'KULIAH', nama_bidang: 'Manajemen dan Analisis Data Dasar', label_pendek: 'Analisis Data', icon: '📊', skor_rata: 0, subs: [{ id_sub: 'MK07_1', nama_sub: 'Manajemen Data: Coding, Entry & Data Cleaning', skor: 0, lulus: false }, { id_sub: 'MK07_2', nama_sub: 'Statistik Deskriptif & Uji Normalitas Distribusi', skor: 0, lulus: false }, { id_sub: 'MK07_3', nama_sub: 'Uji Hipotesis Bivariat (Chi-Square, T-Test, Korelasi)', skor: 0, lulus: false }, { id_sub: 'MK07_4', nama_sub: 'Penyajian & Interpretasi Informasi Data Kesehatan', skor: 0, lulus: false }] },
-        { id_bidang: 'MK08', grup: 'KULIAH', nama_bidang: 'Investigasi PAK dan KK', label_pendek: 'Investigasi PAK/KK', icon: '⚠️', skor_rata: 0, subs: [{ id_sub: 'MK08_1', nama_sub: 'Identifikasi Bahaya & Diagnosis PAK', skor: 0, lulus: false }, { id_sub: 'MK08_2', nama_sub: 'Teori Domino, Metode SCAT & Root Cause Analysis KK', skor: 0, lulus: false }, { id_sub: 'MK08_3', nama_sub: 'Surveilans Kesehatan Kerja & Pemeriksaan Berkala', skor: 0, lulus: false }, { id_sub: 'MK08_4', nama_sub: 'Pelaporan KK/PAK & Hirarki Pengendalian Risiko', skor: 0, lulus: false }] },
-        { id_bidang: 'MK09', grup: 'KULIAH', nama_bidang: 'Evaluasi Sistem Informasi Kesehatan', label_pendek: 'Evaluasi SIK', icon: '💻', skor_rata: 0, subs: [{ id_sub: 'MK09_1', nama_sub: 'Arsitektur SIK, RME & Interoperabilitas SATUSEHAT', skor: 0, lulus: false }, { id_sub: 'MK09_2', nama_sub: 'Evaluasi SIK Metode HOT-fit', skor: 0, lulus: false }, { id_sub: 'MK09_3', nama_sub: 'Evaluasi Kerangka PIECES & Kualitas Informasi', skor: 0, lulus: false }, { id_sub: 'MK09_4', nama_sub: 'Tata Kelola, Keamanan Data & Regulasi SIK', skor: 0, lulus: false }] },
-        { id_bidang: 'MK10', grup: 'KULIAH', nama_bidang: 'Pengukuran Perilaku dan Indikator Kesehatan', label_pendek: 'Perilaku & Indikator', icon: '📈', skor_rata: 0, subs: [{ id_sub: 'MK10_1', nama_sub: 'Teori Perubahan Perilaku (HBM, TPB & TTM)', skor: 0, lulus: false }, { id_sub: 'MK10_2', nama_sub: 'Penyusunan & Skala Kuesioner Perilaku Kesehatan', skor: 0, lulus: false }, { id_sub: 'MK10_3', nama_sub: 'Indikator Derajat Kesehatan (AKB, AKI, UHH, Morbiditas)', skor: 0, lulus: false }, { id_sub: 'MK10_4', nama_sub: 'Evaluasi PHBS, PIS-PK & Indikator SDGs Kesehatan', skor: 0, lulus: false }] }
-      ],
+      domains: [],
       logs: []
     };
 
-    let state = JSON.parse(localStorage.getItem('sl_ability_cache') || 'null') || DEFAULT_DATA;
+    let state = JSON.parse(localStorage.getItem('sl_ability_cache_v3') || 'null') || DEFAULT_DATA;
     let currentRadarTab = 'OVERVIEW';
     let currentListGroup = 'KULIAH';
     let radarChart = null;
-    let activeQuiz = null;
+    let activeSubQuiz = null;
+
+    // STATE UJIAN PSIKOMETRIK BER-TIMER
+    let pExam = null;
+    let pTimerId = null;
 
     async function callGAS(action, extra = {}) {
       const url = localStorage.getItem('sl_gas_url') || '';
       const pin = localStorage.getItem('sl_gas_pin') || '';
-      if (!url) throw new Error('URL GAS belum diisi. Klik ⚙️ Sistem & Model AI di kanan atas.');
+      if (!url) throw new Error('URL GAS belum dihubungkan. Klik ⚙️ Sistem & Kalibrasi di pojok kanan atas.');
 
       const res = await fetch(url, {
         method: 'POST',
@@ -475,7 +457,7 @@
         txt.textContent = 'Menyinkronkan...';
         const res = await callGAS('GET_ALL_DATA');
         state = res.data;
-        localStorage.setItem('sl_ability_cache', JSON.stringify(state));
+        localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         txt.textContent = 'Tersambung ke GAS & Bot Telegram';
         renderAll();
@@ -491,58 +473,73 @@
       document.getElementById('playerName').textContent = p.player_name || 'Shadow Scholar';
       document.getElementById('playerTitle').textContent = p.player_title || 'Hunter';
       document.getElementById('rankBadge').textContent = `RANK ${p.rank || 'E'}`;
-      document.getElementById('mbtiBadge').textContent = p.mbti_type || 'INTJ-A';
       document.getElementById('levelText').textContent = `LV. ${p.level || 1}`;
       document.getElementById('aiModelBadge').textContent = `🤖 AI: ${p.active_ai_model || 'gemini-3.5-flash-lite'}`;
 
-      // Avatar
+      const isMbtiCalibrated = p.mbti_type && p.mbti_type !== 'UNCALIBRATED' && Number(p.mbti_tests_count || 0) > 0;
+      document.getElementById('mbtiBadge').textContent = isMbtiCalibrated
+        ? `${p.mbti_type} (${p.mbti_tests_count}x Uji)`
+        : 'BELUM DIUJI';
+
       const avImg = document.getElementById('avatarImg');
       const avFb = document.getElementById('avatarFallback');
       if (p.avatar_url && String(p.avatar_url).trim().length > 5) {
-        avImg.src = p.avatar_url;
-        avImg.classList.remove('hidden');
-        avFb.classList.add('hidden');
+        avImg.src = p.avatar_url; avImg.classList.remove('hidden'); avFb.classList.add('hidden');
       } else {
-        avImg.classList.add('hidden');
-        avFb.classList.remove('hidden');
+        avImg.classList.add('hidden'); avFb.classList.remove('hidden');
       }
 
       const xpMod = (Number(p.xp) || 0) % 300;
       document.getElementById('xpText').textContent = `${xpMod} / 300 XP (Total ${p.xp || 0})`;
-      document.getElementById('xpBar').style.width = `${Math.max(4, Math.round((xpMod / 300) * 100))}%`;
+      document.getElementById('xpBar').style.width = `${Math.max(3, Math.round((xpMod / 300) * 100))}%`;
 
-      const setMetric = (idTxt, idBar, val) => {
-        const v = Number(val) || 100;
-        document.getElementById(idTxt).textContent = `${v} / 160`;
-        document.getElementById(idBar).style.width = `${Math.min(100, Math.round((v / 160) * 100))}%`;
+      const setPsychMetric = (idTxt, idBar, val, cnt) => {
+        const v = Number(val) || 0;
+        const c = Number(cnt) || 0;
+        if (v <= 0) {
+          document.getElementById(idTxt).textContent = 'BELUM DIUJI';
+          document.getElementById(idBar).style.width = '0%';
+        } else {
+          document.getElementById(idTxt).textContent = `${v} / 145 (${c || 1}x)`;
+          document.getElementById(idBar).style.width = `${Math.min(100, Math.round((v / 145) * 100))}%`;
+        }
       };
-      setMetric('iqText', 'iqBar', p.iq_score);
-      setMetric('eqText', 'eqBar', p.eq_score);
-      setMetric('aqText', 'aqBar', p.aq_score);
+      setPsychMetric('iqText', 'iqBar', p.iq_score, p.iq_tests_count);
+      setPsychMetric('eqText', 'eqBar', p.eq_score, p.eq_tests_count);
+      setPsychMetric('aqText', 'aqBar', p.aq_score, p.aq_tests_count);
 
       document.getElementById('spValue').textContent = `${p.skill_points || 0} SP`;
       let totalSub = 0, lulusSub = 0;
-      state.domains.forEach(d => d.subs.forEach(s => { totalSub++; if (s.lulus) lulusSub++; }));
+      (state.domains || []).forEach(d => d.subs.forEach(s => { totalSub++; if (s.lulus) lulusSub++; }));
       document.getElementById('lulusSummary').textContent = `${lulusSub} / ${totalSub} Sub-Kompetensi Lulus`;
 
-      const axes = [
-        { l: 'E', r: 'I', val: Number(p.mbti_i ?? 70) },
-        { l: 'S', r: 'N', val: Number(p.mbti_n ?? 75) },
-        { l: 'F', r: 'T', val: Number(p.mbti_t ?? 70) },
-        { l: 'P', r: 'J', val: Number(p.mbti_j ?? 75) }
-      ];
-      document.getElementById('mbtiBars').innerHTML = axes.map(ax => {
-        const dom = ax.val >= 50 ? `${ax.r} (${ax.val}%)` : `${ax.l} (${100 - ax.val}%)`;
-        return `
-          <div>
-            <div class="flex justify-between text-[11px] text-purple-200 mb-0.5">
-              <span>${ax.l}</span><span class="text-fuchsia-300 font-bold">${dom}</span><span>${ax.r}</span>
-            </div>
-            <div class="h-1.5 rounded-full neon-bar-bg overflow-hidden">
-              <div class="h-full neon-bar-fill" style="width:${ax.val}%"></div>
-            </div>
+      // 5 Bar MBTI
+      if (!isMbtiCalibrated) {
+        document.getElementById('mbtiBars').innerHTML = `
+          <div class="p-3 rounded-lg bg-purple-950/40 border border-dashed border-purple-500/30 text-center text-purple-300/80">
+            Belum terkalibrasi. Klik <b>🎭 Tes MBTI (20 Soal)</b> di atas atau uji melalui Bot Telegram untuk memetakan 5 poros kognitifmu secara objektif.
           </div>`;
-      }).join('');
+      } else {
+        const axes = [
+          { l: 'E', r: 'I', val: Number(p.mbti_i || 50) },
+          { l: 'S', r: 'N', val: Number(p.mbti_n || 50) },
+          { l: 'F', r: 'T', val: Number(p.mbti_t || 50) },
+          { l: 'P', r: 'J', val: Number(p.mbti_j || 50) },
+          { l: 'T', r: 'A', val: Number(p.mbti_a || 50) }
+        ];
+        document.getElementById('mbtiBars').innerHTML = axes.map(ax => {
+          const dom = ax.val >= 50 ? `${ax.r} (${ax.val}%)` : `${ax.l} (${100 - ax.val}%)`;
+          return `
+            <div>
+              <div class="flex justify-between text-[11px] text-purple-200 mb-0.5">
+                <span>${ax.l}</span><span class="text-fuchsia-300 font-bold">${dom}</span><span>${ax.r}</span>
+              </div>
+              <div class="h-1.5 rounded-full neon-bar-bg overflow-hidden">
+                <div class="h-full neon-bar-fill" style="width:${ax.val}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
 
       renderRadar();
       renderDomainList();
@@ -551,35 +548,31 @@
 
     function renderRadar() {
       const p = state.profile;
+      const domains = state.domains || [];
       let labels = [], values = [];
       const avgGrp = g => {
-        const arr = state.domains.filter(d => d.grup === g);
+        const arr = domains.filter(d => d.grup === g);
         return arr.length ? Math.round(arr.reduce((a, b) => a + b.skor_rata, 0) / arr.length) : 0;
       };
+      const normPsych = v => (Number(v) > 0 ? Math.min(100, Math.round((Number(v) / 145) * 100)) : 0);
+      const isMbtiOk = p.mbti_type && p.mbti_type !== 'UNCALIBRATED' && Number(p.mbti_tests_count || 0) > 0;
 
       if (currentRadarTab === 'OVERVIEW') {
-        labels = ['Kapasitas IQ', 'Empati EQ', 'Keperawatan PK 1–5', '10 Mata Kuliah', 'Bidang Tambahan', 'Analitis AQ'];
-        values = [
-          Math.min(100, Math.round((p.iq_score / 150) * 100)),
-          Math.min(100, Math.round((p.eq_score / 150) * 100)),
-          avgGrp('PK'),
-          avgGrp('KULIAH'),
-          avgGrp('TAMBAHAN'),
-          Math.min(100, Math.round((p.aq_score / 150) * 100))
-        ];
+        labels = ['Kapasitas IQ', 'Empati EQ', 'Keperawatan PK 1–5', '10 Mata Kuliah', 'Bidang Tambahan', 'Ketahanan AQ'];
+        values = [normPsych(p.iq_score), normPsych(p.eq_score), avgGrp('PK'), avgGrp('KULIAH'), avgGrp('TAMBAHAN'), normPsych(p.aq_score)];
       } else if (currentRadarTab === 'PSYCH') {
-        labels = ['IQ Index', 'EQ Index', 'AQ Index', `Fokus (${p.mbti_i >= 50 ? 'I' : 'E'})`, `Visi (${p.mbti_n >= 50 ? 'N' : 'S'})`, `Logika (${p.mbti_t >= 50 ? 'T' : 'F'})`, `Struktur (${p.mbti_j >= 50 ? 'J' : 'P'})`];
+        labels = ['IQ Index', 'EQ Index', 'AQ Index', 'Poros I/E', 'Poros N/S', 'Poros T/F', 'Poros J/P'];
         values = [
-          Math.min(100, Math.round((p.iq_score / 150) * 100)),
-          Math.min(100, Math.round((p.eq_score / 150) * 100)),
-          Math.min(100, Math.round((p.aq_score / 150) * 100)),
-          Math.max(p.mbti_i, 100 - p.mbti_i),
-          Math.max(p.mbti_n, 100 - p.mbti_n),
-          Math.max(p.mbti_t, 100 - p.mbti_t),
-          Math.max(p.mbti_j, 100 - p.mbti_j)
+          normPsych(p.iq_score),
+          normPsych(p.eq_score),
+          normPsych(p.aq_score),
+          isMbtiOk ? Math.max(p.mbti_i, 100 - p.mbti_i) : 0,
+          isMbtiOk ? Math.max(p.mbti_n, 100 - p.mbti_n) : 0,
+          isMbtiOk ? Math.max(p.mbti_t, 100 - p.mbti_t) : 0,
+          isMbtiOk ? Math.max(p.mbti_j, 100 - p.mbti_j) : 0
         ];
       } else if (currentRadarTab === 'TAMBAHAN') {
-        const tb = state.domains.filter(d => d.grup === 'TAMBAHAN');
+        const tb = domains.filter(d => d.grup === 'TAMBAHAN');
         if (tb.length === 1 && tb[0].subs.length >= 3) {
           labels = tb[0].subs.map(s => s.nama_sub.slice(0, 18));
           values = tb[0].subs.map(s => s.skor);
@@ -591,9 +584,9 @@
           values = [0, 0, 0];
         }
       } else {
-        const list = state.domains.filter(d => d.grup === currentRadarTab);
-        labels = list.map(d => d.label_pendek);
-        values = list.map(d => d.skor_rata);
+        const list = domains.filter(d => d.grup === currentRadarTab);
+        labels = list.length ? list.map(d => d.label_pendek) : ['Sync GAS Dahulu', 'Data Kosong', 'Klik Sync'];
+        values = list.length ? list.map(d => d.skor_rata) : [0, 0, 0];
       }
 
       const ctx = document.getElementById('abilityRadar').getContext('2d');
@@ -633,9 +626,9 @@
 
     function renderDomainList() {
       const container = document.getElementById('domainListContainer');
-      const items = state.domains.filter(d => d.grup === currentListGroup);
+      const items = (state.domains || []).filter(d => d.grup === currentListGroup);
       if (!items.length) {
-        container.innerHTML = `<div class="p-6 text-center text-purple-300/70 text-xs border border-dashed border-purple-500/30 rounded-xl">Belum ada bidang tambahan. Ketik <b>AK3 Umum</b> di kolom bawah atau ketik <code>/tambah AK3 Umum</code> di Bot Telegram!</div>`;
+        container.innerHTML = `<div class="p-6 text-center text-purple-300/70 text-xs border border-dashed border-purple-500/30 rounded-xl">Klik <b>🔄 Sync Sheets</b> untuk memuat kurikulum atau tambahkan bidang baru seperti <b>AK3 Umum</b> di bawah.</div>`;
         return;
       }
 
@@ -652,7 +645,7 @@
             <div class="flex justify-between items-center mb-1.5 gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-lg">${d.icon}</span>
-                <span class="font-semibold text-sm text-purple-50 truncate">${d.nama_bidang}</span>
+                <span class="font-semibold text-sm text-purple-50 truncate">${escHtml(d.nama_bidang)}</span>
                 ${lockBadge}
               </div>
               <span class="font-hud font-bold text-sm text-fuchsia-300 shrink-0">${d.skor_rata}% (${lulusCnt}/${d.subs.length})</span>
@@ -667,7 +660,7 @@
     function renderLogs() {
       const box = document.getElementById('questLogs');
       if (!state.logs || !state.logs.length) {
-        box.innerHTML = `<p class="text-purple-300/60 py-3">Belum ada riwayat ujian. Mulai tes lewat Bot Telegram (<code>/start</code>) atau klik mata kuliah di atas.</p>`;
+        box.innerHTML = `<p class="text-purple-300/60 py-3">Belum ada riwayat kalibrasi. Mulai tes MBTI/IQ/EQ/AQ atau uji sub-kompetensi kuliah.</p>`;
         return;
       }
       box.innerHTML = state.logs.map(l => `
@@ -676,9 +669,123 @@
             <span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-900/70 text-purple-200 mr-1">${escHtml(l.sumber)}</span>
             <b class="text-purple-100">${escHtml(l.nama_item)}</b> <span class="text-purple-400">(${escHtml(l.kategori)})</span>
           </div>
-          <span class="font-hud font-bold shrink-0 ${l.skor >= 70 ? 'text-emerald-400' : 'text-amber-400'}">${l.skor}% • +${l.xp_dapat} XP</span>
+          <span class="font-hud font-bold shrink-0 text-emerald-300">${escHtml(l.status)} • +${l.xp_dapat} XP</span>
         </div>`).join('');
     }
+
+    // ========================================================================
+    // MESIN RUANG UJIAN PSIKOMETRIK OBJEKTIF (PWA)
+    // ========================================================================
+
+    async function launchPsychExam(tipe) {
+      const modal = document.getElementById('psychExamModal');
+      const body = document.getElementById('pExamBody');
+      const timerWrap = document.getElementById('pTimerWrap');
+      clearInterval(pTimerId);
+
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      timerWrap.classList.add('hidden');
+      document.getElementById('pExamTitle').textContent = `Menyiapkan Instrumen Objektif ${tipe}...`;
+      body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8">⏳ Gemini Flash-Lite sedang merakit soal &amp; mengacak bobot di server...</p>`;
+
+      try {
+        const res = await callGAS('GEN_PSYCH_TEST', { tipe });
+        pExam = {
+          token: res.pack.token,
+          tipe: res.pack.tipe,
+          title: res.pack.title,
+          items: res.pack.items,
+          idx: 0,
+          responses: [],
+          qStartMs: 0,
+          remSec: 0
+        };
+        document.getElementById('pExamTitle').textContent = pExam.title;
+        renderPsychStep();
+      } catch (err) {
+        body.innerHTML = `<div class="p-4 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-center">${escHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderPsychStep() {
+      clearInterval(pTimerId);
+      const item = pExam.items[pExam.idx];
+      const tot = pExam.items.length;
+
+      const timerWrap = document.getElementById('pTimerWrap');
+      timerWrap.classList.remove('hidden');
+      document.getElementById('pProgressTxt').textContent = `SOAL ${pExam.idx + 1} / ${tot}  •  [${item.tier}]`;
+
+      pExam.qStartMs = Date.now();
+      pExam.remSec = item.limitSec;
+      updateTimerUI(item.limitSec, item.limitSec);
+
+      pTimerId = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - pExam.qStartMs) / 1000);
+        const left = Math.max(0, item.limitSec - elapsed);
+        updateTimerUI(left, item.limitSec);
+        if (left <= 0) {
+          clearInterval(pTimerId);
+          choosePsychAnswer(-1); // Auto-gugur jika habis waktu!
+        }
+      }, 250);
+
+      document.getElementById('pExamBody').innerHTML = `
+        <p class="text-base font-semibold text-white leading-relaxed mb-2">${escHtml(item.q)}</p>
+        <div class="space-y-2.5">
+          ${item.options.map((opt, oi) => `
+            <button onclick="choosePsychAnswer(${oi})" class="w-full text-left p-3.5 rounded-xl bg-purple-950/50 hover:bg-purple-800/60 border border-purple-500/35 hover:border-fuchsia-400 transition text-purple-50">
+              ${escHtml(opt)}
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function updateTimerUI(left, total) {
+      document.getElementById('pTimerTxt').textContent = `⏱️ ${left}d`;
+      document.getElementById('pTimerBar').style.width = `${Math.round((left / total) * 100)}%`;
+    }
+
+    async function choosePsychAnswer(choiceIdx) {
+      clearInterval(pTimerId);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - pExam.qStartMs) / 1000));
+      pExam.responses.push({ choice: choiceIdx, elapsedSec });
+      pExam.idx++;
+
+      if (pExam.idx < pExam.items.length) {
+        renderPsychStep();
+      } else {
+        document.getElementById('pTimerWrap').classList.add('hidden');
+        const body = document.getElementById('pExamBody');
+        body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8">⚡ Memverifikasi kunci server &amp; menghitung Moving Average di Google Sheets...</p>`;
+        try {
+          const res = await callGAS('SUBMIT_PSYCH_TEST', { token: pExam.token, responses: pExam.responses });
+          state = res.data;
+          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+          renderAll();
+          body.innerHTML = `
+            <div class="p-4 rounded-xl bg-purple-950/70 border border-fuchsia-400/50 space-y-2 text-center">
+              <p class="text-xs font-hud uppercase tracking-widest text-emerald-300">✓ KALIBRASI OBJEKTIF BERHASIL</p>
+              <h4 class="font-solo text-xl font-bold text-white">${escHtml(res.summary.headline)}</h4>
+              <p class="text-xs text-purple-200 leading-relaxed">${escHtml(res.summary.detail)}</p>
+              <p class="text-sm font-hud font-bold text-fuchsia-300 pt-1">+${res.summary.xpGain} XP Ditambahkan ke Karakter!</p>
+              <button onclick="abortPsychExam()" class="mt-3 px-6 py-2 rounded-lg font-bold text-xs uppercase bg-purple-600 hover:bg-purple-500 text-white">Tutup &amp; Lihat Ability Graph</button>
+            </div>`;
+        } catch (err) {
+          body.innerHTML = `<div class="p-4 rounded bg-rose-950/60 text-rose-200">${escHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function abortPsychExam() {
+      clearInterval(pTimerId);
+      pExam = null;
+      const modal = document.getElementById('psychExamModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    // ========================================================================
+    // MODUL KULIAH, PK 1-5 & TAMBAH BIDANG
+    // ========================================================================
 
     function switchRadar(tab) {
       currentRadarTab = tab;
@@ -726,66 +833,49 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    function formatMateriWeb(txt) {
-      return escHtml(txt).replace(/\*\*([^*]+)\*\*/g, '<b class="text-fuchsia-300">$1</b>');
-    }
-
     async function viewMateriWeb(idSub) {
       const box = document.getElementById('subBox_' + idSub);
       box.classList.remove('hidden');
       box.textContent = '⏳ Mengambil / menyusun modul materi dengan Gemini Lite...';
       try {
         const res = await callGAS('GET_OR_GEN_MATERI', { idSub });
-        box.innerHTML = formatMateriWeb(res.materi);
-      } catch (e) {
-        box.textContent = '⚠️ ' + e.message;
-      }
+        box.innerHTML = escHtml(res.materi).replace(/\*\*([^*]+)\*\*/g, '<b class="text-fuchsia-300">$1</b>');
+      } catch (e) { box.textContent = '⚠️ ' + e.message; }
     }
 
     async function startQuizWeb(idSub) {
       const box = document.getElementById('subBox_' + idSub);
       box.classList.remove('hidden');
-      box.textContent = '⚔️ Menyusun 5 soal ujian kasus dengan Gemini Lite...';
+      box.textContent = '⚔️ Menyusun 5 soal studi kasus di server...';
       try {
         const res = await callGAS('GEN_QUIZ', { idSub });
-        activeQuiz = { idSub, questions: res.questions, answers: {} };
-        renderWebQuiz(idSub);
-      } catch (e) {
-        box.textContent = '⚠️ ' + e.message;
-      }
-    }
-
-    function renderWebQuiz(idSub) {
-      const box = document.getElementById('subBox_' + idSub);
-      box.innerHTML = activeQuiz.questions.map((q, qi) => `
-        <div class="mb-3 p-2.5 rounded bg-purple-950/40 border border-purple-500/20 whitespace-normal">
-          <p class="font-semibold mb-2 text-purple-100">${qi + 1}. ${escHtml(q.q)}</p>
-          <div class="space-y-1">
-            ${q.options.map((opt, oi) => `
-              <label class="flex items-center gap-2 cursor-pointer p-1 rounded hover:bg-purple-800/30">
-                <input type="radio" name="wq_${qi}" value="${oi}" onchange="activeQuiz.answers[${qi}]=${oi}" class="accent-fuchsia-500" />
-                <span>${escHtml(opt)}</span>
-              </label>`).join('')}
-          </div>
-        </div>`).join('') +
-        `<button onclick="submitWebQuiz('${idSub}')" class="w-full py-2 rounded-lg font-bold bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">⚡ Kumpulkan Jawaban &amp; Update Ability Graph</button>`;
+        activeSubQuiz = { token: res.quizPack.token, idSub, questions: res.quizPack.questions, answers: [] };
+        box.innerHTML = activeSubQuiz.questions.map((q, qi) => `
+          <div class="mb-3 p-2.5 rounded bg-purple-950/40 border border-purple-500/20 whitespace-normal">
+            <p class="font-semibold mb-2 text-purple-100">${qi + 1}. ${escHtml(q.q)}</p>
+            <div class="space-y-1">
+              ${q.options.map((opt, oi) => `
+                <label class="flex items-center gap-2 cursor-pointer p-1 rounded hover:bg-purple-800/30">
+                  <input type="radio" name="wq_${qi}" value="${oi}" onchange="activeSubQuiz.answers[${qi}]=${oi}" class="accent-fuchsia-500" />
+                  <span>${escHtml(opt)}</span>
+                </label>`).join('')}
+            </div>
+          </div>`).join('') +
+          `<button onclick="submitWebQuiz('${idSub}')" class="w-full py-2 rounded-lg font-bold bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">⚡ Kumpulkan Jawaban ke Server</button>`;
+      } catch (e) { box.textContent = '⚠️ ' + e.message; }
     }
 
     async function submitWebQuiz(idSub) {
-      let right = 0;
-      activeQuiz.questions.forEach((q, i) => { if (Number(activeQuiz.answers[i]) === Number(q.ans)) right++; });
-      const skor = Math.round((right / activeQuiz.questions.length) * 100);
       const box = document.getElementById('subBox_' + idSub);
-      box.innerHTML = `⏳ Menyimpan skor <b>${skor}%</b> ke Google Sheets...`;
+      box.innerHTML = `⏳ Memeriksa jawaban di server GAS...`;
       try {
-        const res = await callGAS('SUBMIT_SCORE', { idSub, skor, sumber: 'WebApp PWA' });
+        const res = await callGAS('SUBMIT_QUIZ_ANSWERS', { token: activeSubQuiz.token, answers: activeSubQuiz.answers });
         state = res.data;
-        localStorage.setItem('sl_ability_cache', JSON.stringify(state));
+        localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         renderAll();
-        box.innerHTML = `<div class="p-3 rounded bg-purple-900/50 border border-purple-400 text-purple-100 whitespace-normal">⚡ <b>HASIL UJIAN: ${skor}/100</b> (${skor >= 70 ? '✅ LULUS' : '⚠️ Belum Lulus — Min. 70'}) • +${res.result.xpGain} XP! Ability Graph telah diperbarui.</div>`;
-      } catch (e) {
-        box.textContent = '⚠️ ' + e.message;
-      }
+        const r = res.result;
+        box.innerHTML = `<div class="p-3 rounded bg-purple-900/50 border border-purple-400 text-purple-100 whitespace-normal">⚡ <b>SKOR UJIAN: ${r.skorBaru}/100</b> | Penguasaan Terkalibrasi: <b>${r.skorSimpan}%</b> • +${r.xpGain} XP!</div>`;
+      } catch (e) { box.textContent = '⚠️ ' + e.message; }
     }
 
     function quickFillDomain(name) { document.getElementById('newDomainInput').value = name; }
@@ -795,22 +885,15 @@
       const btn = document.getElementById('btnAddDomain');
       const nama = inp.value.trim();
       if (!nama) return;
-      btn.disabled = true;
-      btn.textContent = '⏳ Menyusun...';
+      btn.disabled = true; btn.textContent = '⏳ Menyusun...';
       try {
         const res = await callGAS('ADD_DOMAIN', { namaBidang: nama, icon: '🔮' });
         state = res.data;
-        localStorage.setItem('sl_ability_cache', JSON.stringify(state));
+        localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         inp.value = '';
-        switchListGroup('TAMBAHAN');
-        switchRadar('TAMBAHAN');
-        renderAll();
-      } catch (e) {
-        alert(e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '+ Tambah';
-      }
+        switchListGroup('TAMBAHAN'); switchRadar('TAMBAHAN'); renderAll();
+      } catch (e) { alert(e.message); }
+      finally { btn.disabled = false; btn.textContent = '+ Tambah'; }
     }
 
     async function removeDomain(idBidang) {
@@ -818,13 +901,12 @@
       try {
         const res = await callGAS('DELETE_DOMAIN', { idBidang });
         state = res.data;
-        localStorage.setItem('sl_ability_cache', JSON.stringify(state));
-        closeSubModal();
-        renderAll();
+        localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+        closeSubModal(); renderAll();
       } catch (e) { alert(e.message); }
     }
 
-    // KOMPRES FOTO AVATAR AGAR RINGAN TERSIMPAN DI SPREADSHEET (<25KB)
+    // IDENTITAS NON-SKOR & KONFIGURASI
     function handleAvatarUpload(ev) {
       const file = ev.target.files[0];
       if (!file) return;
@@ -833,13 +915,10 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const size = 180;
-          canvas.width = size; canvas.height = size;
+          canvas.width = 180; canvas.height = 180;
           const ctx = canvas.getContext('2d');
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const m = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 180, 180);
           document.getElementById('inpAvatarUrl').value = canvas.toDataURL('image/jpeg', 0.78);
         };
         img.src = e.target.result;
@@ -847,65 +926,33 @@
       reader.readAsDataURL(file);
     }
 
-    function openPsychModal() {
-      const p = state.profile;
-      document.getElementById('inpName').value = p.player_name || '';
-      document.getElementById('inpTitle').value = p.player_title || '';
-      document.getElementById('inpAvatarUrl').value = p.avatar_url || '';
-      document.getElementById('inpIQ').value = p.iq_score || 120;
-      document.getElementById('inpEQ').value = p.eq_score || 115;
-      document.getElementById('inpAQ').value = p.aq_score || 115;
-      document.getElementById('inpVariant').value = p.mbti_variant || 'A';
-      document.getElementById('rngI').value = p.mbti_i ?? 70;
-      document.getElementById('rngN').value = p.mbti_n ?? 75;
-      document.getElementById('rngT').value = p.mbti_t ?? 70;
-      document.getElementById('rngJ').value = p.mbti_j ?? 75;
-      previewMbti();
-      const m = document.getElementById('psychModal');
+    function openIdentityModal() {
+      document.getElementById('inpName').value = state.profile.player_name || '';
+      document.getElementById('inpTitle').value = state.profile.player_title || '';
+      document.getElementById('inpAvatarUrl').value = state.profile.avatar_url || '';
+      const m = document.getElementById('identityModal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
-    function closePsychModal() {
-      const m = document.getElementById('psychModal');
+    function closeIdentityModal() {
+      const m = document.getElementById('identityModal');
       m.classList.add('hidden'); m.classList.remove('flex');
     }
-    function previewMbti() {
-      const i = Number(document.getElementById('rngI').value);
-      const n = Number(document.getElementById('rngN').value);
-      const t = Number(document.getElementById('rngT').value);
-      const j = Number(document.getElementById('rngJ').value);
-      const v = document.getElementById('inpVariant').value;
-      document.getElementById('lblIE').textContent = `${i >= 50 ? 'I ' + i : 'E ' + (100 - i)}%`;
-      document.getElementById('lblNS').textContent = `${n >= 50 ? 'N ' + n : 'S ' + (100 - n)}%`;
-      document.getElementById('lblTF').textContent = `${t >= 50 ? 'T ' + t : 'F ' + (100 - t)}%`;
-      document.getElementById('lblJP').textContent = `${j >= 50 ? 'J ' + j : 'P ' + (100 - j)}%`;
-      document.getElementById('mbtiPreview').textContent = `${i >= 50 ? 'I' : 'E'}${n >= 50 ? 'N' : 'S'}${t >= 50 ? 'T' : 'F'}${j >= 50 ? 'J' : 'P'}-${v}`;
-    }
-    async function savePsychometrics() {
+    async function saveIdentityOnly() {
       const fields = {
         player_name: document.getElementById('inpName').value.trim(),
         player_title: document.getElementById('inpTitle').value.trim(),
-        avatar_url: document.getElementById('inpAvatarUrl').value.trim(),
-        iq_score: Number(document.getElementById('inpIQ').value),
-        eq_score: Number(document.getElementById('inpEQ').value),
-        aq_score: Number(document.getElementById('inpAQ').value),
-        mbti_i: Number(document.getElementById('rngI').value),
-        mbti_n: Number(document.getElementById('rngN').value),
-        mbti_t: Number(document.getElementById('rngT').value),
-        mbti_j: Number(document.getElementById('rngJ').value),
-        mbti_variant: document.getElementById('inpVariant').value,
-        mbti_type: document.getElementById('mbtiPreview').textContent
+        avatar_url: document.getElementById('inpAvatarUrl').value.trim()
       };
       Object.assign(state.profile, fields);
-      localStorage.setItem('sl_ability_cache', JSON.stringify(state));
-      renderAll();
-      closePsychModal();
+      localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+      renderAll(); closeIdentityModal();
       if (localStorage.getItem('sl_gas_url')) {
         try {
-          const res = await callGAS('UPDATE_PSYCHOMETRICS', { fields });
+          const res = await callGAS('UPDATE_IDENTITY', { fields });
           state = res.data;
-          localStorage.setItem('sl_ability_cache', JSON.stringify(state));
+          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
           renderAll();
-        } catch (e) { alert('Tersimpan lokal, namun gagal kirim ke GAS: ' + e.message); }
+        } catch (e) { alert(e.message); }
       }
     }
 
@@ -931,14 +978,23 @@
         try {
           const res = await callGAS('SET_MODEL', { model: chosenModel });
           state = res.data;
-          localStorage.setItem('sl_ability_cache', JSON.stringify(state));
+          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
           document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-400';
           document.getElementById('syncText').textContent = 'Tersambung ke GAS & Bot Telegram';
           renderAll();
-        } catch (e) {
-          alert(e.message);
-        }
+        } catch (e) { alert(e.message); }
       }
+    }
+
+    async function resetPsychToZero() {
+      if (!confirm('Reset skor MBTI, IQ, EQ, dan AQ lama menjadi 0 / UNCALIBRATED di Google Sheets? (Data mata kuliah & PK tidak akan terhapus)')) return;
+      try {
+        const res = await callGAS('RESET_PSYCHOMETRICS');
+        state = res.data;
+        localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+        closeConfigModal();
+        renderAll();
+      } catch (e) { alert(e.message); }
     }
 
     function escHtml(s) {
