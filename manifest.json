@@ -1,0 +1,15 @@
+{
+  "name": "Solo Leveling Ability System",
+  "short_name": "AbilitySystem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080611",
+  "theme_color": "#080611",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/6840/6840478.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
