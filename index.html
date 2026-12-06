@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
@@ -17,19 +17,27 @@
       color: #f3e8ff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+    }
+    body.penalty-mode {
+      background: radial-gradient(circle at 50% 0%, #3b0a18 0%, #0d0509 55%, #050306 100%);
     }
     .font-solo { font-family: 'Cinzel', serif; }
     .font-hud { font-family: 'Rajdhani', sans-serif; }
     .glow-title {
       text-shadow: 0 0 12px rgba(192, 132, 252, 0.85), 0 0 32px rgba(147, 51, 234, 0.55);
     }
+    .glow-gold {
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 0 36px rgba(168, 85, 247, 0.75);
+    }
     .sl-card {
       position: relative;
-      background: linear-gradient(165deg, rgba(24, 17, 46, 0.93), rgba(11, 8, 22, 0.97));
+      background: linear-gradient(165deg, rgba(24, 17, 46, 0.92), rgba(11, 8, 22, 0.96));
       border: 1px solid rgba(168, 85, 247, 0.34);
       box-shadow: 0 0 24px rgba(126, 34, 206, 0.16), inset 0 0 18px rgba(168, 85, 247, 0.06);
       border-radius: 14px;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
     }
     .sl-card::before, .sl-card::after {
       content: '';
@@ -41,18 +49,83 @@
     }
     .sl-card::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 14px; }
     .sl-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 14px; }
+
+    /* Efek Kartu Berdasarkan Aura */
+    .aura-card-MIST {
+      box-shadow: 0 0 34px rgba(168, 85, 247, 0.35), inset 0 0 26px rgba(139, 92, 246, 0.14);
+    }
+    .aura-card-EMBERS {
+      border-color: rgba(216, 180, 254, 0.55);
+      box-shadow: 0 0 36px rgba(192, 38, 211, 0.35), inset 0 0 24px rgba(168, 85, 247, 0.16);
+    }
+    .aura-card-LIGHTNING {
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.3), 0 0 20px rgba(168, 85, 247, 0.4), inset 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+    .aura-card-MONARCH_DOMAIN {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 44px rgba(251, 191, 36, 0.28), 0 0 28px rgba(168, 85, 247, 0.45), inset 0 0 30px rgba(251, 191, 36, 0.12);
+    }
+    .aura-card-MONARCH_DOMAIN::before, .aura-card-MONARCH_DOMAIN::after {
+      border-color: #fbbf24;
+    }
+
+    /* Banner Status Quest */
+    .quest-active-box {
+      background: linear-gradient(90deg, rgba(46, 16, 101, 0.92), rgba(88, 28, 135, 0.78), rgba(30, 27, 75, 0.92));
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.4);
+      animation: pulseQuest 2.8s ease-in-out infinite;
+    }
+    .quest-penalty-box {
+      background: linear-gradient(90deg, rgba(69, 10, 10, 0.95), rgba(127, 29, 29, 0.82), rgba(45, 7, 18, 0.95));
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.5);
+      animation: pulsePenalty 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseQuest {
+      0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.35); }
+      50% { box-shadow: 0 0 34px rgba(217, 70, 239, 0.65); }
+    }
+    @keyframes pulsePenalty {
+      0%, 100% { box-shadow: 0 0 18px rgba(225, 29, 72, 0.4); }
+      50% { box-shadow: 0 0 36px rgba(244, 63, 94, 0.85); }
+    }
+
     .neon-bar-bg { background: rgba(88, 28, 135, 0.32); border: 1px solid rgba(168, 85, 247, 0.22); }
     .neon-bar-fill {
       background: linear-gradient(90deg, #7e22ce, #a855f7, #e879f9);
       box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .rune-ring {
-      border: 2px dashed rgba(192, 132, 252, 0.65);
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55), inset 0 0 18px rgba(168, 85, 247, 0.45);
-      animation: spinSlow 28s linear infinite;
+
+    /* Animasi Bingkai & Aura Avatar */
+    .spin-cw { animation: spinCW 24s linear infinite; }
+    .spin-ccw { animation: spinCCW 16s linear infinite; }
+    .spin-slow-cw { animation: spinCW 34s linear infinite; }
+    .pulse-aura { animation: auraBreath 3.2s ease-in-out infinite; }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes auraBreath {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.95; }
     }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    /* Animasi Level Up Overlay */
+    .lu-burst { animation: luPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes luPop {
+      0% { opacity: 0; transform: scale(0.72) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .lu-ring {
+      border: 2px solid rgba(251, 191, 36, 0.6);
+      animation: shockwave 1.8s ease-out infinite;
+    }
+    @keyframes shockwave {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
     .tab-btn.active {
       background: linear-gradient(90deg, rgba(126, 34, 206, 0.75), rgba(168, 85, 247, 0.55));
       border-color: #d8b4fe;
@@ -64,203 +137,275 @@
     ::-webkit-scrollbar-thumb { background: #581c87; border-radius: 9999px; }
   </style>
 </head>
-<body class="p-3 sm:p-6 max-w-7xl mx-auto select-none">
+<body class="p-3 sm:p-6 max-w-7xl mx-auto select-none relative">
 
-  <!-- TOP HUD BAR -->
-  <header class="text-center mb-6">
-    <div class="flex justify-between items-center mb-1">
-      <button onclick="openConfigModal()" class="inline-flex items-center gap-2 text-[11px] font-hud uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-200/90">
-        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span id="syncText">STANDBY</span>
-      </button>
-      <div class="flex gap-2">
-        <button onclick="syncData(true)" title="Muat Ulang" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
-          <span id="refreshIcon" class="text-sm leading-none">↻</span>
+  <!-- KANVAS PARTIKEL & KILAT AURA LATAR -->
+  <canvas id="auraCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <div class="relative z-10">
+    <!-- TOP HUD BAR -->
+    <header class="text-center mb-4">
+      <div class="flex justify-between items-center mb-1">
+        <button onclick="openConfigModal()" class="inline-flex items-center gap-2 text-[11px] font-hud uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-200/90">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncText">STANDBY</span>
         </button>
-        <button onclick="openConfigModal()" title="Pengaturan" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
-          <span class="text-sm leading-none">⚙</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="py-1">
-      <h1 class="font-solo text-2xl sm:text-4xl font-extrabold tracking-[0.14em] text-white glow-title">
-        SOLO LEVELING SYSTEM
-      </h1>
-      <p class="font-hud text-xs sm:text-sm tracking-[0.35em] text-purple-300/85 uppercase mt-1">
-        ABILITY TRACKER
-      </p>
-    </div>
-  </header>
-
-  <!-- ROW 1: AVATAR & ARCHETYPE + ABILITY GRAPH -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-    <!-- PLAYER & MBTI -->
-    <div class="lg:col-span-4 sl-card p-5 flex flex-col justify-between">
-      <div class="flex items-center gap-4">
-        <div onclick="openIdentityModal()" class="cursor-pointer relative w-28 h-28 shrink-0 flex items-center justify-center">
-          <div class="absolute inset-0 rounded-full rune-ring"></div>
-          <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-purple-400 bg-gradient-to-b from-purple-900 via-indigo-950 to-black flex items-center justify-center shadow-inner">
-            <img id="avatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
-            <svg id="avatarFallback" class="w-16 h-16 text-purple-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3zm9 11v-1a7 7 0 00-7-7h-4a7 7 0 00-7 7v1h2v-1a5 5 0 015-5h4a5 5 0 015 5v1z"/>
-            </svg>
-          </div>
-          <span id="rankBadge" class="absolute -bottom-1 px-3 py-0.5 rounded-full text-xs font-solo font-bold bg-purple-600 text-white border border-purple-200 shadow-lg">
-            RANK E
-          </span>
-        </div>
-
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-hud uppercase tracking-[0.2em] text-purple-300/75">HUNTER</span>
-            <button onclick="openIdentityModal()" class="text-xs text-purple-300/80 hover:text-white px-1.5">✎</button>
-          </div>
-          <h2 id="playerName" class="font-solo text-xl font-bold text-white truncate">PLAYER</h2>
-          <p id="playerTitle" class="text-xs text-purple-300/80 truncate mb-2.5">—</p>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-950/90 border border-purple-400/45">
-            <span class="text-xs text-purple-300 font-hud tracking-wider">MBTI</span>
-            <span id="mbtiBadge" class="font-hud font-bold text-sm text-fuchsia-300 tracking-wider">—</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-5 pt-4 border-t border-purple-500/20 space-y-2.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-solo tracking-wider text-purple-200">ARCHETYPE</span>
-          <button onclick="launchPsychExam('MBTI')" class="text-[11px] font-hud uppercase tracking-wider font-semibold px-3 py-1 rounded-md bg-purple-800/70 hover:bg-purple-600 border border-purple-400/40 text-white transition">
-            Uji MBTI
+        <div class="flex gap-2">
+          <button id="soundBtn" onclick="toggleSound()" title="Suara Sistem" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 text-xs transition">
+            🔊
+          </button>
+          <button onclick="syncData(true)" title="Muat Ulang" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
+            <span id="refreshIcon" class="text-sm leading-none">↻</span>
+          </button>
+          <button onclick="openConfigModal()" title="Pengaturan" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
+            <span class="text-sm leading-none">⚙</span>
           </button>
         </div>
-        <div id="mbtiBars" class="space-y-2 text-xs font-hud"></div>
       </div>
-    </div>
 
-    <!-- RADAR GRAPH -->
-    <div class="lg:col-span-8 sl-card p-5 flex flex-col">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h3 class="font-solo text-base sm:text-lg font-bold text-purple-100 tracking-wider">ABILITY GRAPH</h3>
-        <div class="flex flex-wrap gap-1.5" id="radarTabs">
-          <button onclick="switchRadar('OVERVIEW')" data-tab="OVERVIEW" class="tab-btn active text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Overview</button>
-          <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Psikometrik</button>
-          <button onclick="switchRadar('KULIAH')" data-tab="KULIAH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Perkuliahan</button>
-          <button onclick="switchRadar('PK')" data-tab="PK" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">PK 1–5</button>
-          <button onclick="switchRadar('TAMBAHAN')" data-tab="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Spesialisasi</button>
-        </div>
+      <div class="py-1">
+        <h1 class="font-solo text-2xl sm:text-4xl font-extrabold tracking-[0.14em] text-white glow-title">
+          SOLO LEVELING SYSTEM
+        </h1>
+        <p class="font-hud text-xs sm:text-sm tracking-[0.35em] text-purple-300/85 uppercase mt-0.5">
+          ABILITY TRACKER
+        </p>
       </div>
-      <div class="relative flex-1 min-h-[290px] sm:min-h-[330px] flex items-center justify-center">
-        <canvas id="abilityRadar"></canvas>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- ROW 2: CHARACTER STATS + COMPETENCY MASTERY -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-    <div class="lg:col-span-4 space-y-5">
-      <div class="sl-card p-5 space-y-4">
-        <div class="flex justify-between items-center border-b border-purple-500/20 pb-2">
-          <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">CHARACTER</h3>
-          <span id="levelText" class="font-hud font-bold text-lg text-fuchsia-300">LV. 1</span>
+    <!-- PANEL QUEST HARIAN & ZONA PENALTI AKTIF -->
+    <section id="questBanner" class="sl-card p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div id="questIcon" class="w-11 h-11 rounded-xl bg-purple-900/60 border border-purple-400/45 flex items-center justify-center text-xl shrink-0">
+          ⏳
         </div>
-
-        <!-- EXP -->
-        <div>
-          <div class="flex justify-between text-xs font-hud mb-1">
-            <span class="text-purple-300 tracking-wider">EXP</span>
-            <span id="xpText" class="text-purple-100">0 / 300</span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="questTitle" class="font-solo text-sm sm:text-base font-bold tracking-wider text-white">SIAGA QUEST HARIAN</h2>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-hud font-bold bg-amber-950/80 border border-amber-500/40 text-amber-300">
+              🔥 <span id="streakCount">0</span> HARI
+            </span>
           </div>
-          <div class="h-2 rounded-full neon-bar-bg overflow-hidden">
-            <div id="xpBar" class="h-full neon-bar-fill" style="width: 3%"></div>
-          </div>
-        </div>
-
-        <!-- IQ -->
-        <div class="pt-1">
-          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-100 font-semibold tracking-wider">IQ</span>
-            <div class="flex items-center gap-2.5">
-              <span id="iqText" class="text-fuchsia-300 font-bold text-sm">—</span>
-              <button onclick="launchPsychExam('IQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
-            </div>
-          </div>
-          <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="iqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- EQ -->
-        <div>
-          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-100 font-semibold tracking-wider">EQ</span>
-            <div class="flex items-center gap-2.5">
-              <span id="eqText" class="text-fuchsia-300 font-bold text-sm">—</span>
-              <button onclick="launchPsychExam('EQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
-            </div>
-          </div>
-          <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="eqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- AQ -->
-        <div>
-          <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-100 font-semibold tracking-wider">AQ</span>
-            <div class="flex items-center gap-2.5">
-              <span id="aqText" class="text-fuchsia-300 font-bold text-sm">—</span>
-              <button onclick="launchPsychExam('AQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
-            </div>
-          </div>
-          <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
-            <div id="aqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
-          </div>
+          <p id="questSub" class="text-xs text-purple-200/80 truncate mt-0.5">Kemunculan waktu acak setiap hari</p>
         </div>
       </div>
 
-      <div class="sl-card p-5 flex items-center justify-between">
-        <div>
-          <p class="font-solo text-xs tracking-widest text-purple-300">SKILL POINTS</p>
-          <p id="spValue" class="font-hud text-3xl font-bold text-white glow-title mt-1">0</p>
-          <p id="lulusSummary" class="text-xs font-hud tracking-wider text-purple-300/80 mt-0.5">0 / 0 KOMPETENSI</p>
+      <div class="flex items-center gap-3 ml-auto">
+        <div class="text-right">
+          <p class="text-[10px] font-hud uppercase tracking-widest text-purple-300/75">BATAS WAKTU</p>
+          <p id="questCountdown" class="font-hud text-sm sm:text-base font-bold text-fuchsia-200 tracking-wider">--:--:--</p>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-purple-900/45 border border-purple-400/35 flex items-center justify-center text-2xl shadow-inner">
-          💠
-        </div>
-      </div>
-    </div>
-
-    <!-- MASTERY BARS -->
-    <div class="lg:col-span-8 sl-card p-5 flex flex-col">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-3 mb-4">
-        <h3 class="font-solo text-base font-bold text-purple-100 tracking-wider">MASTERY</h3>
-        <div class="flex gap-1.5" id="listTabs">
-          <button onclick="switchListGroup('KULIAH')" data-lgroup="KULIAH" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Perkuliahan</button>
-          <button onclick="switchListGroup('PK')" data-lgroup="PK" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">PK 1–5</button>
-          <button onclick="switchListGroup('TAMBAHAN')" data-lgroup="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Spesialisasi</button>
-        </div>
-      </div>
-
-      <div id="domainListContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
-    </div>
-  </section>
-
-  <!-- ROW 3: ADD DOMAIN + QUEST HISTORY -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <div class="lg:col-span-5 sl-card p-5 flex flex-col justify-center">
-      <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">TAMBAH BIDANG</h3>
-      <div class="flex gap-2">
-        <input id="newDomainInput" type="text" placeholder="Nama bidang kompetensi..." onkeydown="if(event.key==='Enter')addNewDomain()" class="flex-1 bg-black/50 border border-purple-500/40 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400 select-text" />
-        <button id="btnAddDomain" onclick="addNewDomain()" class="px-4 py-2.5 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-500 text-white shadow-lg shadow-purple-700/30 transition shrink-0">
-          + Tambah
+        <button id="questActionBtn" onclick="launchActiveQuest()" class="px-4 py-2 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-purple-700 hover:bg-purple-600 border border-purple-300/40 text-white shadow-lg transition">
+          Buka
         </button>
       </div>
-    </div>
+    </section>
 
-    <div class="lg:col-span-7 sl-card p-5">
-      <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">RIWAYAT</h3>
-      <div id="questLogs" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
+    <!-- ROW 1: AVATAR (DENGAN BINGKAI & AURA SPESIAL) + ABILITY GRAPH -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+      <div id="playerCard" class="lg:col-span-4 sl-card p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Wadah Avatar + Aura + SVG Frame Spesial -->
+          <div onclick="openIdentityModal('VISUAL')" class="cursor-pointer relative w-32 h-32 shrink-0 flex items-center justify-center" title="Profil & Efek Visual">
+            <div id="avatarAuraGlow" class="absolute inset-1 rounded-full pointer-events-none"></div>
+            <div id="frameSvgLayer" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+
+            <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-purple-400/80 bg-gradient-to-b from-purple-900 via-indigo-950 to-black flex items-center justify-center shadow-inner relative z-10">
+              <img id="avatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
+              <svg id="avatarFallback" class="w-16 h-16 text-purple-300" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3zm9 11v-1a7 7 0 00-7-7h-4a7 7 0 00-7 7v1h2v-1a5 5 0 015-5h4a5 5 0 015 5v1z"/>
+              </svg>
+            </div>
+            <span id="rankBadge" class="absolute -bottom-1 z-20 px-3 py-0.5 rounded-full text-xs font-solo font-bold bg-purple-600 text-white border border-purple-200 shadow-lg">
+              RANK E
+            </span>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-hud uppercase tracking-[0.2em] text-purple-300/75">HUNTER</span>
+              <div class="flex gap-1">
+                <button onclick="openIdentityModal('VISUAL')" title="Bingkai & Aura" class="text-xs px-2 py-0.5 rounded bg-purple-900/60 hover:bg-purple-700 border border-purple-400/35 text-fuchsia-200 font-hud uppercase">Aura</button>
+                <button onclick="openIdentityModal('IDENT')" title="Edit Profil" class="text-xs text-purple-300/80 hover:text-white px-1.5">✎</button>
+              </div>
+            </div>
+            <h2 id="playerName" class="font-solo text-xl font-bold text-white truncate mt-0.5">PLAYER</h2>
+            <p id="playerTitle" class="text-xs text-purple-300/80 truncate mb-2.5">—</p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-950/90 border border-purple-400/45">
+              <span class="text-xs text-purple-300 font-hud tracking-wider">MBTI</span>
+              <span id="mbtiBadge" class="font-hud font-bold text-sm text-fuchsia-300 tracking-wider">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-purple-500/20 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-solo tracking-wider text-purple-200">ARCHETYPE</span>
+            <button onclick="launchPsychExam('MBTI')" class="text-[11px] font-hud uppercase tracking-wider font-semibold px-3 py-1 rounded-md bg-purple-800/70 hover:bg-purple-600 border border-purple-400/40 text-white transition">
+              Uji MBTI
+            </button>
+          </div>
+          <div id="mbtiBars" class="space-y-2 text-xs font-hud"></div>
+        </div>
+      </div>
+
+      <!-- RADAR GRAPH -->
+      <div class="lg:col-span-8 sl-card p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-solo text-base sm:text-lg font-bold text-purple-100 tracking-wider">ABILITY GRAPH</h3>
+          <div class="flex flex-wrap gap-1.5" id="radarTabs">
+            <button onclick="switchRadar('OVERVIEW')" data-tab="OVERVIEW" class="tab-btn active text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Overview</button>
+            <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Psikometrik</button>
+            <button onclick="switchRadar('KULIAH')" data-tab="KULIAH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Perkuliahan</button>
+            <button onclick="switchRadar('PK')" data-tab="PK" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">PK 1–5</button>
+            <button onclick="switchRadar('TAMBAHAN')" data-tab="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Spesialisasi</button>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[290px] sm:min-h-[330px] flex items-center justify-center">
+          <canvas id="abilityRadar"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: CHARACTER STATS + COMPETENCY MASTERY -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+      <div class="lg:col-span-4 space-y-5">
+        <div class="sl-card p-5 space-y-4">
+          <div class="flex justify-between items-center border-b border-purple-500/20 pb-2">
+            <div class="flex items-center gap-2">
+              <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">CHARACTER</h3>
+              <span id="penaltyTag" class="hidden text-[10px] font-hud font-bold px-2 py-0.5 rounded bg-rose-950 border border-rose-500/60 text-rose-300">PENALTI -50% EXP</span>
+            </div>
+            <span id="levelText" class="font-hud font-bold text-lg text-fuchsia-300">LV. 1</span>
+          </div>
+
+          <!-- EXP -->
+          <div>
+            <div class="flex justify-between text-xs font-hud mb-1">
+              <span class="text-purple-300 tracking-wider">EXP</span>
+              <span id="xpText" class="text-purple-100">0 / 300</span>
+            </div>
+            <div class="h-2 rounded-full neon-bar-bg overflow-hidden">
+              <div id="xpBar" class="h-full neon-bar-fill" style="width: 3%"></div>
+            </div>
+          </div>
+
+          <!-- IQ -->
+          <div class="pt-1">
+            <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+              <span class="text-purple-100 font-semibold tracking-wider">IQ</span>
+              <div class="flex items-center gap-2.5">
+                <span id="iqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+                <button onclick="launchPsychExam('IQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
+              <div id="iqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- EQ -->
+          <div>
+            <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+              <span class="text-purple-100 font-semibold tracking-wider">EQ</span>
+              <div class="flex items-center gap-2.5">
+                <span id="eqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+                <button onclick="launchPsychExam('EQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
+              <div id="eqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- AQ -->
+          <div>
+            <div class="flex justify-between items-center text-xs font-hud mb-1.5">
+              <span class="text-purple-100 font-semibold tracking-wider">AQ</span>
+              <div class="flex items-center gap-2.5">
+                <span id="aqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+                <button onclick="launchPsychExam('AQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
+              <div id="aqBar" class="h-full neon-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sl-card p-5 flex items-center justify-between">
+          <div>
+            <p class="font-solo text-xs tracking-widest text-purple-300">SKILL POINTS</p>
+            <p id="spValue" class="font-hud text-3xl font-bold text-white glow-title mt-1">0</p>
+            <p id="lulusSummary" class="text-xs font-hud tracking-wider text-purple-300/80 mt-0.5">0 / 0 KOMPETENSI</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-purple-900/45 border border-purple-400/35 flex items-center justify-center text-2xl shadow-inner">
+            💠
+          </div>
+        </div>
+      </div>
+
+      <!-- MASTERY BARS -->
+      <div class="lg:col-span-8 sl-card p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-3 mb-4">
+          <h3 class="font-solo text-base font-bold text-purple-100 tracking-wider">MASTERY</h3>
+          <div class="flex gap-1.5" id="listTabs">
+            <button onclick="switchListGroup('KULIAH')" data-lgroup="KULIAH" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Perkuliahan</button>
+            <button onclick="switchListGroup('PK')" data-lgroup="PK" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">PK 1–5</button>
+            <button onclick="switchListGroup('TAMBAHAN')" data-lgroup="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Spesialisasi</button>
+          </div>
+        </div>
+
+        <div id="domainListContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ROW 3: ADD DOMAIN + QUEST HISTORY -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 sl-card p-5 flex flex-col justify-center">
+        <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">TAMBAH BIDANG</h3>
+        <div class="flex gap-2">
+          <input id="newDomainInput" type="text" placeholder="Nama bidang kompetensi..." onkeydown="if(event.key==='Enter')addNewDomain()" class="flex-1 bg-black/50 border border-purple-500/40 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400 select-text" />
+          <button id="btnAddDomain" onclick="addNewDomain()" class="px-4 py-2.5 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-500 text-white shadow-lg shadow-purple-700/30 transition shrink-0">
+            + Tambah
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 sl-card p-5">
+        <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">RIWAYAT</h3>
+        <div id="questLogs" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL RUANG QUEST HARIAN & ZONA PENALTI -->
+  <div id="activeQuestModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="aqCardBox" class="sl-card max-w-2xl w-full p-5 sm:p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-purple-500/30 pb-3">
+        <div>
+          <p id="aqHeaderTag" class="text-[11px] font-hud uppercase tracking-[0.25em] text-fuchsia-300">QUEST HARIAN</p>
+          <h3 id="aqTitle" class="font-solo text-base sm:text-lg font-bold text-white">Menyiapkan...</h3>
+        </div>
+        <button onclick="closeActiveQuestModal()" class="text-purple-300 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div id="aqTimerWrap" class="hidden space-y-1.5">
+        <div class="flex justify-between items-center text-xs font-hud">
+          <div class="flex items-center gap-2">
+            <span id="aqProgressTxt" class="text-purple-100 font-bold">1 / 3</span>
+            <span id="aqTopicTxt" class="px-2 py-0.5 rounded bg-purple-900/70 border border-purple-400/30 text-purple-200">Topik</span>
+          </div>
+          <span id="aqTimerTxt" class="text-amber-300 font-bold">50s</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-purple-950 overflow-hidden border border-purple-500/30">
+          <div id="aqTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-fuchsia-400 to-rose-500 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div id="aqBody" class="py-3 text-sm space-y-3 min-h-[190px] flex flex-col justify-center"></div>
     </div>
-  </section>
+  </div>
 
   <!-- MODAL EVALUASI PSIKOMETRIK -->
   <div id="psychExamModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
@@ -301,14 +446,19 @@
     </div>
   </div>
 
-  <!-- MODAL PROFIL -->
+  <!-- MODAL PROFIL & KOLEKSI BINGKAI / AURA -->
   <div id="identityModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="sl-card max-w-md w-full p-5 space-y-4">
+    <div class="sl-card max-w-lg w-full max-h-[90vh] flex flex-col p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
-        <h3 class="font-solo text-base font-bold text-white">PROFIL</h3>
+        <div class="flex gap-2">
+          <button id="tabBtnIdent" onclick="switchProfileTab('IDENT')" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Identitas</button>
+          <button id="tabBtnVisual" onclick="switchProfileTab('VISUAL')" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Bingkai &amp; Aura</button>
+        </div>
         <button onclick="closeIdentityModal()" class="text-purple-300 hover:text-white">✕</button>
       </div>
-      <div class="space-y-3 text-xs">
+
+      <!-- TAB 1: IDENTITAS -->
+      <div id="paneIdent" class="space-y-3 text-xs">
         <div>
           <label class="block text-purple-300 mb-1">Nama</label>
           <input id="inpName" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
@@ -327,14 +477,26 @@
             </label>
           </div>
         </div>
+        <button onclick="saveIdentityOnly()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-purple-600 hover:bg-purple-500 text-white mt-2">
+          Simpan
+        </button>
       </div>
-      <button onclick="saveIdentityOnly()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-purple-600 hover:bg-purple-500 text-white">
-        Simpan
-      </button>
+
+      <!-- TAB 2: KOLEKSI BINGKAI & AURA -->
+      <div id="paneVisual" class="hidden overflow-y-auto space-y-4 pr-1 text-xs">
+        <div>
+          <p class="font-solo text-xs tracking-wider text-purple-200 mb-2">BINGKAI AVATAR</p>
+          <div id="frameListBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+        <div>
+          <p class="font-solo text-xs tracking-wider text-purple-200 mb-2">EFEK AURA</p>
+          <div id="auraListBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN SISTEM (TERSEMBUNYI & DISAMARKAN) -->
+  <!-- MODAL PENGATURAN -->
   <div id="configModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-md w-full p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
@@ -366,7 +528,43 @@
     </div>
   </div>
 
+  <!-- ANIMASI LAYAR PENUH LEVEL UP! -->
+  <div id="levelUpOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[70] hidden items-center justify-center p-4">
+    <div class="relative max-w-md w-full text-center lu-burst">
+      <div class="w-40 h-40 rounded-full lu-ring absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+      <div class="sl-card aura-card-MONARCH_DOMAIN p-7 space-y-4 relative z-10">
+        <p class="font-hud text-xs uppercase tracking-[0.4em] text-amber-300">AWAKENING</p>
+        <h2 class="font-solo text-3xl sm:text-4xl font-black tracking-widest text-white glow-gold">
+          LEVEL UP!
+        </h2>
+        <div class="flex items-center justify-center gap-4 font-hud text-2xl font-bold py-2">
+          <span id="luOldLv" class="text-purple-300">LV. 1</span>
+          <span class="text-amber-300">➔</span>
+          <span id="luNewLv" class="text-amber-300 text-3xl glow-gold">LV. 2</span>
+        </div>
+
+        <div id="luUnlockBox" class="hidden p-3.5 rounded-xl bg-purple-950/80 border border-amber-400/50 space-y-1">
+          <p class="text-[11px] font-hud uppercase tracking-widest text-amber-300 font-bold">EFEK BARU TERBUKA</p>
+          <p class="text-xs text-purple-100">Bingkai: <b id="luFrameName" class="text-white"></b></p>
+          <p class="text-xs text-purple-100">Aura: <b id="luAuraName" class="text-fuchsia-300"></b></p>
+        </div>
+
+        <button onclick="closeLevelUpOverlay()" class="w-full py-2.5 rounded-lg font-hud font-bold text-xs uppercase tracking-[0.2em] bg-gradient-to-r from-amber-500 via-fuchsia-600 to-purple-700 text-white shadow-lg">
+          Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const VISUAL_CATALOG_DEFAULT = [
+      { tier: 1, minLevel: 1, frameId: 'RUNE_I', frameName: 'Rune Lingkar', auraId: 'NONE', auraName: 'Standar' },
+      { tier: 2, minLevel: 3, frameId: 'DUAL_RUNE', frameName: 'Dual Counter-Rune', auraId: 'MIST', auraName: 'Kabut Ungu' },
+      { tier: 3, minLevel: 6, frameId: 'HEX_CRYSTAL', frameName: 'Kristal Heksagon', auraId: 'EMBERS', auraName: 'Bara Bayangan' },
+      { tier: 4, minLevel: 10, frameId: 'ARCANE_WINGS', frameName: 'Mahkota Arcane', auraId: 'LIGHTNING', auraName: 'Kilat Abyss' },
+      { tier: 5, minLevel: 15, frameId: 'MONARCH', frameName: 'Sovereign Monarch', auraId: 'MONARCH_DOMAIN', auraName: 'Domain Monarch' }
+    ];
+
     const DEFAULT_DATA = {
       profile: {
         player_name: 'PLAYER', player_title: '—',
@@ -375,20 +573,261 @@
         iq_score: 0, iq_tests_count: 0,
         eq_score: 0, eq_tests_count: 0,
         aq_score: 0, aq_tests_count: 0,
-        avatar_url: ''
+        avatar_url: '',
+        streak_days: 0, penalty_active: false,
+        equipped_frame: 'RUNE_I', equipped_aura: 'NONE'
       },
       domains: [],
-      logs: []
+      logs: [],
+      quest: { state: 'WAITING', title: 'SIAGA QUEST HARIAN', subtitle: 'Kemunculan waktu acak setiap hari', streak: 0, deadlineMs: 0 },
+      visualCatalog: VISUAL_CATALOG_DEFAULT
     };
 
     let state = JSON.parse(localStorage.getItem('sl_ability_cache_v3') || 'null') || DEFAULT_DATA;
+    let soundEnabled = localStorage.getItem('sl_sound_muted') !== '1';
+    let audioCtx = null;
+
     let currentRadarTab = 'OVERVIEW';
     let currentListGroup = 'KULIAH';
     let radarChart = null;
     let activeSubQuiz = null;
+
     let pExam = null;
     let pTimerId = null;
+
+    let aqSession = null;
+    let aqTimerId = null;
     let lastSyncTs = 0;
+
+    // ========================================================================
+    // WEB AUDIO SYNTHESIZER (EFEK SUARA SISTEM RPG)
+    // ========================================================================
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playSfx(kind) {
+      if (!soundEnabled) return;
+      if (kind === 'click') playTone(620, 0.06, 'triangle', 0.05);
+      else if (kind === 'quest') {
+        playTone(440, 0.12, 'triangle', 0.08, 0);
+        playTone(659.25, 0.18, 'triangle', 0.09, 0.09);
+        playTone(880, 0.28, 'sine', 0.1, 0.18);
+      } else if (kind === 'special') {
+        playTone(587.33, 0.14, 'sawtooth', 0.06, 0);
+        playTone(880, 0.22, 'sawtooth', 0.07, 0.11);
+        playTone(1174.66, 0.35, 'triangle', 0.09, 0.22);
+      } else if (kind === 'penalty') {
+        playTone(220, 0.22, 'sawtooth', 0.08, 0);
+        playTone(164.81, 0.35, 'sawtooth', 0.09, 0.18);
+      } else if (kind === 'levelup') {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((n, idx) => playTone(n, idx === 4 ? 0.65 : 0.18, 'triangle', 0.11, idx * 0.09));
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('sl_sound_muted', soundEnabled ? '0' : '1');
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSfx('click');
+    }
+
+    // ========================================================================
+    // 5 BINGKAI AVATAR VEKTOR SPESIAL
+    // ========================================================================
+
+    function getFrameMarkup(frameId) {
+      if (frameId === 'DUAL_RUNE') {
+        return `
+          <div class="w-full h-full relative flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-fuchsia-400/75 spin-cw shadow-[0_0_20px_rgba(217,70,239,0.5)]"></div>
+            <div class="absolute inset-2 rounded-full border border-dotted border-indigo-300/80 spin-ccw"></div>
+          </div>`;
+      }
+      if (frameId === 'HEX_CRYSTAL') {
+        return `
+          <svg class="w-full h-full spin-slow-cw drop-shadow-[0_0_14px_rgba(192,132,252,0.85)]" viewBox="0 0 120 120" fill="none">
+            <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" stroke="#c084fc" stroke-width="2.2" fill="rgba(168,85,247,0.06)"/>
+            <polygon points="60,10 104,35 104,85 60,110 16,85 16,35" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="4" r="3.5" fill="#f0abfc"/><circle cx="110" cy="32" r="3" fill="#38bdf8"/>
+            <circle cx="110" cy="88" r="3" fill="#f0abfc"/><circle cx="60" cy="116" r="3.5" fill="#38bdf8"/>
+            <circle cx="10" cy="88" r="3" fill="#f0abfc"/><circle cx="10" cy="32" r="3" fill="#38bdf8"/>
+          </svg>`;
+      }
+      if (frameId === 'ARCANE_WINGS') {
+        return `
+          <svg class="w-full h-full drop-shadow-[0_0_16px_rgba(56,189,248,0.8)]" viewBox="0 0 128 128" fill="none">
+            <circle cx="64" cy="64" r="54" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="8 4"/>
+            <path d="M46 14 L56 4 L64 12 L72 4 L82 14" stroke="#e879f9" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 64 C2 44, 14 24, 28 20 M118 64 C126 44, 114 24, 100 20" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M14 80 C6 96, 20 110, 36 112 M114 80 C122 96, 108 110, 92 112" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+          </svg>`;
+      }
+      if (frameId === 'MONARCH') {
+        return `
+          <div class="w-full h-full relative flex items-center justify-center">
+            <svg class="w-full h-full spin-slow-cw drop-shadow-[0_0_18px_rgba(251,191,36,0.85)]" viewBox="0 0 128 128" fill="none">
+              <rect x="18" y="18" width="92" height="92" stroke="#fbbf24" stroke-width="1.8" opacity="0.85"/>
+              <rect x="18" y="18" width="92" height="92" transform="rotate(45 64 64)" stroke="#e879f9" stroke-width="2"/>
+              <circle cx="64" cy="64" r="56" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="5 5"/>
+            </svg>
+            <svg class="absolute -top-2.5 w-12 h-7 drop-shadow-[0_0_10px_#fbbf24]" viewBox="0 0 48 24" fill="none">
+              <path d="M4 20 L10 6 L24 15 L38 6 L44 20 Z" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="2"/>
+            </svg>
+          </div>`;
+      }
+      // Default RUNE_I
+      return `<div class="w-28 h-28 rounded-full border-2 border-dashed border-purple-400/70 spin-cw shadow-[0_0_20px_rgba(168,85,247,0.5)]"></div>`;
+    }
+
+    // ========================================================================
+    // MESIN KANVAS PARTIKEL & KILAT AURA
+    // ========================================================================
+
+    const auraEngine = {
+      mode: 'NONE',
+      penalty: false,
+      particles: [],
+      bolts: [],
+      rafId: null,
+      init() {
+        const canvas = document.getElementById('auraCanvas');
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resize);
+        resize();
+        this.loop();
+      },
+      setMode(auraId, isPenalty) {
+        this.mode = auraId || 'NONE';
+        this.penalty = !!isPenalty;
+        const targetCount = this.penalty ? 32 : (
+          this.mode === 'MONARCH_DOMAIN' ? 52 :
+          this.mode === 'LIGHTNING' ? 34 :
+          this.mode === 'EMBERS' ? 30 : 0
+        );
+        while (this.particles.length < targetCount) {
+          this.particles.push(this.makeParticle(true));
+        }
+        if (this.particles.length > targetCount) {
+          this.particles.length = targetCount;
+        }
+      },
+      makeParticle(randomY = false) {
+        const w = window.innerWidth || 400;
+        const h = window.innerHeight || 800;
+        const isGold = !this.penalty && this.mode === 'MONARCH_DOMAIN' && Math.random() < 0.38;
+        const color = this.penalty
+          ? 'rgba(244, 63, 94, '
+          : isGold
+            ? 'rgba(251, 191, 36, '
+            : this.mode === 'LIGHTNING'
+              ? 'rgba(125, 211, 252, '
+              : 'rgba(192, 132, 252, ';
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : h + 10,
+          r: 1.2 + Math.random() * 2.6,
+          vy: 0.45 + Math.random() * 1.15,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.6,
+          color
+        };
+      },
+      spawnBolt() {
+        const w = window.innerWidth || 400;
+        const h = window.innerHeight || 800;
+        const pts = [{ x: Math.random() * w, y: Math.random() * (h * 0.4) }];
+        const segs = 5 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < segs; i++) {
+          const prev = pts[pts.length - 1];
+          pts.push({
+            x: prev.x + (Math.random() - 0.5) * 90,
+            y: prev.y + 25 + Math.random() * 45
+          });
+        }
+        this.bolts.push({
+          pts,
+          life: 8,
+          stroke: this.mode === 'MONARCH_DOMAIN' ? '#fbbf24' : '#7dd3fc'
+        });
+      },
+      loop() {
+        const step = () => {
+          if (!document.hidden && (this.particles.length > 0 || this.mode === 'LIGHTNING' || this.mode === 'MONARCH_DOMAIN')) {
+            const canvas = document.getElementById('auraCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < this.particles.length; i++) {
+              const p = this.particles[i];
+              p.y -= p.vy;
+              p.sway += 0.025;
+              p.x += Math.sin(p.sway) * 0.45;
+              if (p.y < -10) this.particles[i] = this.makeParticle(false);
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.color + p.alpha + ')';
+              ctx.fill();
+            }
+
+            if ((this.mode === 'LIGHTNING' || this.mode === 'MONARCH_DOMAIN') && !this.penalty && Math.random() < 0.018) {
+              this.spawnBolt();
+            }
+
+            for (let b = this.bolts.length - 1; b >= 0; b--) {
+              const bolt = this.bolts[b];
+              ctx.beginPath();
+              bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+              ctx.strokeStyle = bolt.stroke;
+              ctx.globalAlpha = bolt.life / 8;
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+              bolt.life--;
+              if (bolt.life <= 0) this.bolts.splice(b, 1);
+            }
+          } else if (this.particles.length === 0) {
+            const canvas = document.getElementById('auraCanvas');
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+          }
+          this.rafId = requestAnimationFrame(step);
+        };
+        this.rafId = requestAnimationFrame(step);
+      }
+    };
+
+    // ========================================================================
+    // KOMUNIKASI SINKRONISASI & DETEKSI LEVEL UP
+    // ========================================================================
 
     async function callEndpoint(action, extra = {}) {
       const url = localStorage.getItem('sl_gas_url') || '';
@@ -403,6 +842,55 @@
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || 'Permintaan gagal diproses.');
       return json;
+    }
+
+    function checkAndTriggerLevelUp(newState, explicitLevelUpObj = null) {
+      const newLv = Number(newState.profile.level) || 1;
+      const storedLvRaw = localStorage.getItem('sl_last_seen_level');
+
+      if (explicitLevelUpObj && explicitLevelUpObj.leveledUp) {
+        localStorage.setItem('sl_last_seen_level', String(newLv));
+        showLevelUpOverlay(explicitLevelUpObj.oldLevel, explicitLevelUpObj.newLevel, explicitLevelUpObj.tierUnlocked);
+        return;
+      }
+
+      if (storedLvRaw === null) {
+        localStorage.setItem('sl_last_seen_level', String(newLv));
+        return;
+      }
+
+      const prevLv = Number(storedLvRaw) || 1;
+      if (newLv > prevLv) {
+        localStorage.setItem('sl_last_seen_level', String(newLv));
+        const catalog = newState.visualCatalog || VISUAL_CATALOG_DEFAULT;
+        const unlocked = catalog.find(t => t.minLevel > prevLv && t.minLevel <= newLv) || null;
+        showLevelUpOverlay(prevLv, newLv, unlocked);
+      } else if (newLv < prevLv) {
+        localStorage.setItem('sl_last_seen_level', String(newLv));
+      }
+    }
+
+    function showLevelUpOverlay(oldLv, newLv, tierUnlocked) {
+      playSfx('levelup');
+      document.getElementById('luOldLv').textContent = `LV. ${oldLv}`;
+      document.getElementById('luNewLv').textContent = `LV. ${newLv}`;
+      const uBox = document.getElementById('luUnlockBox');
+      if (tierUnlocked) {
+        document.getElementById('luFrameName').textContent = tierUnlocked.frameName;
+        document.getElementById('luAuraName').textContent = tierUnlocked.auraName;
+        uBox.classList.remove('hidden');
+      } else {
+        uBox.classList.add('hidden');
+      }
+      const ov = document.getElementById('levelUpOverlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+
+    function closeLevelUpOverlay() {
+      const ov = document.getElementById('levelUpOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
     }
 
     async function syncData(manual = false) {
@@ -420,6 +908,7 @@
       try {
         icon.classList.add('animate-spin');
         const res = await callEndpoint('GET_ALL_DATA');
+        checkAndTriggerLevelUp(res.data);
         state = res.data;
         lastSyncTs = Date.now();
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
@@ -435,20 +924,91 @@
       }
     }
 
-    function cleanLogTitle(raw) {
-      return String(raw || '')
-        .replace(/\(Sesi:[^)]*Kalibrasi:\s*(\d+)\)/gi, '($1)')
-        .replace(/Moving Average/gi, '')
-        .trim();
-    }
+    // ========================================================================
+    // RENDER ANTARMUKA UTAMA, BINGKAI, AURA & QUEST BANNER
+    // ========================================================================
 
     function renderAll() {
       const p = state.profile;
-      const pName = (!p.player_name || p.player_name === 'Shadow Scholar') ? p.player_name || 'PLAYER' : p.player_name;
-      document.getElementById('playerName').textContent = pName;
+      const q = state.quest || { state: 'WAITING', streak: Number(p.streak_days) || 0 };
+      const inPenalty = !!p.penalty_active || q.state === 'PENALTY';
+
+      document.body.classList.toggle('penalty-mode', inPenalty);
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+
+      // Quest Banner
+      const qBanner = document.getElementById('questBanner');
+      const qIcon = document.getElementById('questIcon');
+      const qTitle = document.getElementById('questTitle');
+      const qSub = document.getElementById('questSub');
+      const qBtn = document.getElementById('questActionBtn');
+      document.getElementById('streakCount').textContent = String(Number(p.streak_days) || 0);
+
+      qBanner.className = 'p-4 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] ';
+      if (q.state === 'PENALTY' || inPenalty) {
+        qBanner.className += 'quest-penalty-box';
+        qIcon.textContent = '💀';
+        qTitle.textContent = 'ZONA PENALTI AKTIF';
+        qSub.textContent = 'EXP -50% • Selesaikan 4 soal penebusan wajib';
+        qBtn.textContent = 'Tebus Penalti';
+        qBtn.disabled = false;
+        qBtn.className = 'px-4 py-2 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-rose-600 hover:bg-rose-500 border border-rose-300/50 text-white shadow-lg transition';
+      } else if (q.state === 'ACTIVE') {
+        qBanner.className += 'quest-active-box';
+        qIcon.textContent = '⚡';
+        qTitle.textContent = 'QUEST HARIAN AKTIF';
+        qSub.textContent = '2 Tantangan Terarah + 1 Pertanyaan Spesial ★';
+        qBtn.textContent = 'Mulai Quest';
+        qBtn.disabled = false;
+        qBtn.className = 'px-4 py-2 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 border border-fuchsia-300/50 text-white shadow-lg transition';
+      } else if (q.state === 'COMPLETED') {
+        qBanner.className += 'sl-card';
+        qIcon.textContent = '✓';
+        qTitle.textContent = 'QUEST HARIAN TUNTAS';
+        qSub.textContent = 'Kewajiban hari ini telah terpenuhi';
+        qBtn.textContent = 'Selesai';
+        qBtn.disabled = true;
+        qBtn.className = 'px-4 py-2 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 opacity-80 cursor-default';
+      } else {
+        qBanner.className += 'sl-card';
+        qIcon.textContent = '⏳';
+        qTitle.textContent = 'SIAGA QUEST HARIAN';
+        qSub.textContent = 'Muncul otomatis pada waktu acak setiap hari';
+        qBtn.textContent = 'Siaga';
+        qBtn.disabled = true;
+        qBtn.className = 'px-4 py-2 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-purple-950/60 border border-purple-500/30 text-purple-300/70 cursor-default';
+      }
+
+      // Identitas, Bingkai & Aura
+      document.getElementById('playerName').textContent = p.player_name || 'PLAYER';
       document.getElementById('playerTitle').textContent = p.player_title || '—';
       document.getElementById('rankBadge').textContent = `RANK ${p.rank || 'E'}`;
       document.getElementById('levelText').textContent = `LV. ${p.level || 1}`;
+      document.getElementById('penaltyTag').classList.toggle('hidden', !inPenalty);
+
+      const frameId = p.equipped_frame || 'RUNE_I';
+      const auraId = p.equipped_aura || 'NONE';
+      document.getElementById('frameSvgLayer').innerHTML = getFrameMarkup(frameId);
+
+      const pCard = document.getElementById('playerCard');
+      pCard.className = `lg:col-span-4 sl-card p-5 flex flex-col justify-between aura-card-${auraId}`;
+
+      const auraGlow = document.getElementById('avatarAuraGlow');
+      if (auraId === 'NONE') {
+        auraGlow.className = 'absolute inset-1 rounded-full pointer-events-none';
+        auraGlow.style.background = 'transparent';
+      } else if (auraId === 'MONARCH_DOMAIN') {
+        auraGlow.className = 'absolute -inset-2 rounded-full pointer-events-none pulse-aura';
+        auraGlow.style.background = 'radial-gradient(circle, rgba(251,191,36,0.45) 0%, rgba(168,85,247,0.35) 55%, transparent 75%)';
+      } else if (auraId === 'LIGHTNING') {
+        auraGlow.className = 'absolute -inset-1 rounded-full pointer-events-none pulse-aura';
+        auraGlow.style.background = 'radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(168,85,247,0.3) 60%, transparent 75%)';
+      } else {
+        auraGlow.className = 'absolute -inset-1 rounded-full pointer-events-none pulse-aura';
+        auraGlow.style.background = 'radial-gradient(circle, rgba(192,132,252,0.45) 0%, rgba(126,34,206,0.25) 60%, transparent 75%)';
+      }
+
+      auraEngine.setMode(auraId, inPenalty);
 
       const isMbtiCalibrated = p.mbti_type && p.mbti_type !== 'UNCALIBRATED' && Number(p.mbti_tests_count || 0) > 0;
       document.getElementById('mbtiBadge').textContent = isMbtiCalibrated ? p.mbti_type : '—';
@@ -507,7 +1067,21 @@
       renderRadar();
       renderDomainList();
       renderLogs();
+      renderVisualLoadoutLists();
     }
+
+    // Countdown menuju 23:59:59 setiap detik
+    setInterval(() => {
+      const now = new Date();
+      const end = new Date(now);
+      end.setHours(23, 59, 59, 999);
+      const diff = Math.max(0, Math.floor((end - now) / 1000));
+      const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const ss = String(diff % 60).padStart(2, '0');
+      const el = document.getElementById('questCountdown');
+      if (el) el.textContent = `${hh}:${mm}:${ss}`;
+    }, 1000);
 
     function renderRadar() {
       const p = state.profile;
@@ -526,9 +1100,7 @@
       } else if (currentRadarTab === 'PSYCH') {
         labels = ['IQ', 'EQ', 'AQ', 'I / E', 'N / S', 'T / F', 'J / P'];
         values = [
-          normPsych(p.iq_score),
-          normPsych(p.eq_score),
-          normPsych(p.aq_score),
+          normPsych(p.iq_score), normPsych(p.eq_score), normPsych(p.aq_score),
           isMbtiOk ? Math.max(p.mbti_i, 100 - p.mbti_i) : 0,
           isMbtiOk ? Math.max(p.mbti_n, 100 - p.mbti_n) : 0,
           isMbtiOk ? Math.max(p.mbti_t, 100 - p.mbti_t) : 0,
@@ -552,6 +1124,7 @@
         values = list.length ? list.map(d => d.skor_rata) : [0, 0, 0, 0, 0];
       }
 
+      const isMonarch = p.equipped_aura === 'MONARCH_DOMAIN';
       const ctx = document.getElementById('abilityRadar').getContext('2d');
       if (radarChart) radarChart.destroy();
       radarChart = new Chart(ctx, {
@@ -560,11 +1133,11 @@
           labels,
           datasets: [{
             data: values,
-            backgroundColor: 'rgba(168, 85, 247, 0.28)',
-            borderColor: '#c084fc',
-            borderWidth: 2.2,
-            pointBackgroundColor: '#f5d0fe',
-            pointBorderColor: '#a855f7',
+            backgroundColor: isMonarch ? 'rgba(251, 191, 36, 0.22)' : 'rgba(168, 85, 247, 0.28)',
+            borderColor: isMonarch ? '#fbbf24' : '#c084fc',
+            borderWidth: 2.3,
+            pointBackgroundColor: isMonarch ? '#fef08a' : '#f5d0fe',
+            pointBorderColor: isMonarch ? '#d97706' : '#a855f7',
             pointRadius: 4,
             pointHoverRadius: 6
           }]
@@ -619,6 +1192,10 @@
       }).join('');
     }
 
+    function cleanLogTitle(raw) {
+      return String(raw || '').replace(/\(Sesi:[^)]*Kalibrasi:\s*(\d+)\)/gi, '($1)').replace(/Moving Average/gi, '').trim();
+    }
+
     function renderLogs() {
       const box = document.getElementById('questLogs');
       if (!state.logs || !state.logs.length) {
@@ -631,8 +1208,143 @@
             <b class="text-purple-100">${escHtml(cleanLogTitle(l.nama_item))}</b>
             <span class="text-purple-400 ml-1">• ${escHtml(l.kategori)}</span>
           </div>
-          <span class="font-hud font-bold shrink-0 text-emerald-300">+${l.xp_dapat} EXP</span>
+          <span class="font-hud font-bold shrink-0 ${l.xp_dapat > 0 ? 'text-emerald-300' : 'text-rose-400'}">${l.xp_dapat > 0 ? '+' + l.xp_dapat + ' EXP' : escHtml(l.status)}</span>
         </div>`).join('');
+    }
+
+    // ========================================================================
+    // RUANG QUEST HARIAN & ZONA PENALTI AKTIF
+    // ========================================================================
+
+    async function launchActiveQuest() {
+      clearInterval(aqTimerId);
+      const modal = document.getElementById('activeQuestModal');
+      const body = document.getElementById('aqBody');
+      const timerWrap = document.getElementById('aqTimerWrap');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      timerWrap.classList.add('hidden');
+
+      const isPen = !!state.profile.penalty_active || (state.quest && state.quest.state === 'PENALTY');
+      playSfx(isPen ? 'penalty' : 'quest');
+      document.getElementById('aqHeaderTag').textContent = isPen ? 'ZONA PENALTI' : 'QUEST HARIAN';
+      document.getElementById('aqTitle').textContent = 'Menyiapkan tantangan...';
+      body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8 font-hud tracking-wider uppercase">Memuat tantangan wajib...</p>`;
+
+      try {
+        const res = await callEndpoint('START_ACTIVE_QUEST');
+        aqSession = {
+          token: res.questPack.token,
+          tipe: res.questPack.tipe,
+          title: res.questPack.title,
+          items: res.questPack.items,
+          idx: 0,
+          responses: [],
+          qStartMs: 0
+        };
+        document.getElementById('aqTitle').textContent = aqSession.title;
+        renderActiveQuestStep();
+      } catch (err) {
+        body.innerHTML = `<div class="p-4 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-center">${escHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderActiveQuestStep() {
+      clearInterval(aqTimerId);
+      const it = aqSession.items[aqSession.idx];
+      const tot = aqSession.items.length;
+      const isSpecial = String(it.kind || '').indexOf('SPESIAL') !== -1;
+      const isPenalty = aqSession.tipe === 'PENALTY';
+
+      if (isSpecial) playSfx('special');
+
+      document.getElementById('aqHeaderTag').textContent = it.kind || 'QUEST';
+      document.getElementById('aqHeaderTag').className = isPenalty
+        ? 'text-[11px] font-hud uppercase tracking-[0.25em] text-rose-400 font-bold'
+        : isSpecial
+          ? 'text-[11px] font-hud uppercase tracking-[0.25em] text-amber-300 font-bold'
+          : 'text-[11px] font-hud uppercase tracking-[0.25em] text-fuchsia-300';
+
+      const cardBox = document.getElementById('aqCardBox');
+      cardBox.className = isSpecial
+        ? 'sl-card aura-card-MONARCH_DOMAIN max-w-2xl w-full p-5 sm:p-6 space-y-4'
+        : 'sl-card max-w-2xl w-full p-5 sm:p-6 space-y-4';
+
+      document.getElementById('aqTimerWrap').classList.remove('hidden');
+      document.getElementById('aqProgressTxt').textContent = `${aqSession.idx + 1} / ${tot}`;
+      document.getElementById('aqTopicTxt').textContent = it.topic || 'Kompetensi';
+
+      aqSession.qStartMs = Date.now();
+      const updateBar = (left, max) => {
+        document.getElementById('aqTimerTxt').textContent = `${left}s`;
+        document.getElementById('aqTimerBar').style.width = `${Math.round((left / max) * 100)}%`;
+      };
+      updateBar(it.limitSec, it.limitSec);
+
+      aqTimerId = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - aqSession.qStartMs) / 1000);
+        const left = Math.max(0, it.limitSec - elapsed);
+        updateBar(left, it.limitSec);
+        if (left <= 0) {
+          clearInterval(aqTimerId);
+          chooseActiveQuestAnswer(-1);
+        }
+      }, 250);
+
+      document.getElementById('aqBody').innerHTML = `
+        <p class="text-base font-semibold text-white leading-relaxed mb-2">${escHtml(it.q)}</p>
+        <div class="space-y-2.5">
+          ${it.options.map((opt, oi) => `
+            <button onclick="chooseActiveQuestAnswer(${oi})" class="w-full text-left p-3.5 rounded-xl bg-purple-950/50 hover:bg-purple-800/60 border ${isSpecial ? 'border-amber-400/40 hover:border-amber-300' : 'border-purple-500/35 hover:border-fuchsia-400'} transition text-purple-50">
+              ${escHtml(opt)}
+            </button>`).join('')}
+        </div>`;
+    }
+
+    async function chooseActiveQuestAnswer(choiceIdx) {
+      clearInterval(aqTimerId);
+      playSfx('click');
+      const elapsedSec = Math.max(1, Math.round((Date.now() - aqSession.qStartMs) / 1000));
+      aqSession.responses.push({ choice: choiceIdx, elapsedSec });
+      aqSession.idx++;
+
+      if (aqSession.idx < aqSession.items.length) {
+        renderActiveQuestStep();
+      } else {
+        document.getElementById('aqTimerWrap').classList.add('hidden');
+        const body = document.getElementById('aqBody');
+        body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8 font-hud tracking-wider uppercase">Memverifikasi penyelesaian quest...</p>`;
+        try {
+          const res = await callEndpoint('SUBMIT_ACTIVE_QUEST', { token: aqSession.token, responses: aqSession.responses });
+          const qr = res.questResult;
+          state = res.data;
+          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+          renderAll();
+
+          body.innerHTML = `
+            <div class="p-5 rounded-xl ${qr.passed ? 'bg-purple-950/70 border border-emerald-400/50' : 'bg-rose-950/60 border border-rose-500/50'} space-y-2 text-center">
+              <h4 class="font-solo text-xl font-bold text-white">${escHtml(qr.headline)}</h4>
+              <p class="text-xs text-purple-200">${escHtml(qr.detail)}</p>
+              ${qr.xpGain > 0 ? `<p class="text-sm font-hud font-bold text-amber-300 pt-1">+${qr.xpGain} EXP ${qr.spGain > 0 ? ' • +' + qr.spGain + ' SP' : ''}</p>` : ''}
+              <div class="pt-3 flex justify-center gap-2">
+                ${!qr.passed ? `<button onclick="launchActiveQuest()" class="px-5 py-2 rounded-lg font-bold text-xs uppercase bg-rose-600 hover:bg-rose-500 text-white">Ulangi</button>` : ''}
+                <button onclick="closeActiveQuestModal()" class="px-6 py-2 rounded-lg font-bold text-xs uppercase bg-purple-600 hover:bg-purple-500 text-white">Tutup</button>
+              </div>
+            </div>`;
+
+          if (qr.levelUp && qr.levelUp.leveledUp) {
+            checkAndTriggerLevelUp(state, qr.levelUp);
+          }
+        } catch (err) {
+          body.innerHTML = `<div class="p-4 rounded bg-rose-950/60 text-rose-200">${escHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function closeActiveQuestModal() {
+      clearInterval(aqTimerId);
+      aqSession = null;
+      const modal = document.getElementById('activeQuestModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     // ========================================================================
@@ -640,6 +1352,7 @@
     // ========================================================================
 
     async function launchPsychExam(tipe) {
+      playSfx('quest');
       const modal = document.getElementById('psychExamModal');
       const body = document.getElementById('pExamBody');
       const timerWrap = document.getElementById('pTimerWrap');
@@ -652,14 +1365,7 @@
 
       try {
         const res = await callEndpoint('GEN_PSYCH_TEST', { tipe });
-        pExam = {
-          token: res.pack.token,
-          tipe: res.pack.tipe,
-          items: res.pack.items,
-          idx: 0,
-          responses: [],
-          qStartMs: 0
-        };
+        pExam = { token: res.pack.token, tipe: res.pack.tipe, items: res.pack.items, idx: 0, responses: [], qStartMs: 0 };
         renderPsychStep();
       } catch (err) {
         body.innerHTML = `<div class="p-4 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-center">${escHtml(err.message)}</div>`;
@@ -671,21 +1377,21 @@
       const item = pExam.items[pExam.idx];
       const tot = pExam.items.length;
 
-      const timerWrap = document.getElementById('pTimerWrap');
-      timerWrap.classList.remove('hidden');
+      document.getElementById('pTimerWrap').classList.remove('hidden');
       document.getElementById('pProgressTxt').textContent = `${pExam.idx + 1} / ${tot}`;
 
       pExam.qStartMs = Date.now();
-      updateTimerUI(item.limitSec, item.limitSec);
+      const upd = (l, m) => {
+        document.getElementById('pTimerTxt').textContent = `${l}s`;
+        document.getElementById('pTimerBar').style.width = `${Math.round((l / m) * 100)}%`;
+      };
+      upd(item.limitSec, item.limitSec);
 
       pTimerId = setInterval(() => {
         const elapsed = Math.floor((Date.now() - pExam.qStartMs) / 1000);
         const left = Math.max(0, item.limitSec - elapsed);
-        updateTimerUI(left, item.limitSec);
-        if (left <= 0) {
-          clearInterval(pTimerId);
-          choosePsychAnswer(-1);
-        }
+        upd(left, item.limitSec);
+        if (left <= 0) { clearInterval(pTimerId); choosePsychAnswer(-1); }
       }, 250);
 
       document.getElementById('pExamBody').innerHTML = `
@@ -698,13 +1404,9 @@
         </div>`;
     }
 
-    function updateTimerUI(left, total) {
-      document.getElementById('pTimerTxt').textContent = `${left}s`;
-      document.getElementById('pTimerBar').style.width = `${Math.round((left / total) * 100)}%`;
-    }
-
     async function choosePsychAnswer(choiceIdx) {
       clearInterval(pTimerId);
+      playSfx('click');
       const elapsedSec = Math.max(1, Math.round((Date.now() - pExam.qStartMs) / 1000));
       pExam.responses.push({ choice: choiceIdx, elapsedSec });
       pExam.idx++;
@@ -727,6 +1429,9 @@
               <p class="text-sm font-hud font-bold text-fuchsia-300 pt-1">+${res.summary.xpGain} EXP</p>
               <button onclick="abortPsychExam()" class="mt-3 px-6 py-2 rounded-lg font-bold text-xs uppercase bg-purple-600 hover:bg-purple-500 text-white">Tutup</button>
             </div>`;
+          if (res.summary.levelUp && res.summary.levelUp.leveledUp) {
+            checkAndTriggerLevelUp(state, res.summary.levelUp);
+          }
         } catch (err) {
           body.innerHTML = `<div class="p-4 rounded bg-rose-950/60 text-rose-200">${escHtml(err.message)}</div>`;
         }
@@ -745,18 +1450,21 @@
     // ========================================================================
 
     function switchRadar(tab) {
+      playSfx('click');
       currentRadarTab = tab;
       document.querySelectorAll('#radarTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       renderRadar();
     }
 
     function switchListGroup(grp) {
+      playSfx('click');
       currentListGroup = grp;
       document.querySelectorAll('#listTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.lgroup === grp));
       renderDomainList();
     }
 
     function openDomainModal(idBidang) {
+      playSfx('click');
       const d = state.domains.find(x => x.id_bidang === idBidang);
       if (!d) return;
       document.getElementById('modalDomainGroup').textContent = `PENGUASAAN ${d.skor_rata}%`;
@@ -832,6 +1540,9 @@
         renderAll();
         const r = res.result;
         box.innerHTML = `<div class="p-3 rounded bg-purple-900/50 border border-purple-400 text-purple-100 whitespace-normal"><b>Skor: ${r.skorBaru}/100</b> • Penguasaan: <b>${r.skorSimpan}%</b> • +${r.xpGain} EXP</div>`;
+        if (r.levelUp && r.levelUp.leveledUp) {
+          checkAndTriggerLevelUp(state, r.levelUp);
+        }
       } catch (e) { box.textContent = e.message; }
     }
 
@@ -861,7 +1572,79 @@
       } catch (e) { alert(e.message); }
     }
 
-    // PROFIL & PENGATURAN
+    // ========================================================================
+    // PROFIL & KOLEKSI BINGKAI / AURA
+    // ========================================================================
+
+    function switchProfileTab(tab) {
+      playSfx('click');
+      const isIdent = tab === 'IDENT';
+      document.getElementById('tabBtnIdent').classList.toggle('active', isIdent);
+      document.getElementById('tabBtnVisual').classList.toggle('active', !isIdent);
+      document.getElementById('paneIdent').classList.toggle('hidden', !isIdent);
+      document.getElementById('paneVisual').classList.toggle('hidden', isIdent);
+      if (!isIdent) renderVisualLoadoutLists();
+    }
+
+    function renderVisualLoadoutLists() {
+      const catalog = state.visualCatalog || VISUAL_CATALOG_DEFAULT;
+      const lv = Number(state.profile.level) || 1;
+      const eqFrame = state.profile.equipped_frame || 'RUNE_I';
+      const eqAura = state.profile.equipped_aura || 'NONE';
+
+      document.getElementById('frameListBox').innerHTML = catalog.map(item => {
+        const unlocked = lv >= item.minLevel;
+        const active = eqFrame === item.frameId;
+        return `
+          <div class="p-3 rounded-xl border ${active ? 'bg-purple-900/55 border-fuchsia-400' : 'bg-black/45 border-purple-500/25'} flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-purple-100">${escHtml(item.frameName)}</p>
+              <p class="text-[11px] font-hud ${unlocked ? 'text-emerald-300' : 'text-purple-400'}">LV. ${item.minLevel}+</p>
+            </div>
+            ${active
+              ? `<span class="text-[10px] font-hud font-bold px-2.5 py-1 rounded bg-fuchsia-600/80 text-white">AKTIF</span>`
+              : unlocked
+                ? `<button onclick="equipVisual('${item.frameId}', null)" class="text-[11px] font-hud uppercase px-2.5 py-1 rounded bg-purple-800 hover:bg-purple-600 border border-purple-400/40 text-white">Pasang</button>`
+                : `<span class="text-[11px] font-hud text-purple-400/70">🔒 LV.${item.minLevel}</span>`
+            }
+          </div>`;
+      }).join('');
+
+      document.getElementById('auraListBox').innerHTML = catalog.map(item => {
+        const unlocked = lv >= item.minLevel;
+        const active = eqAura === item.auraId;
+        return `
+          <div class="p-3 rounded-xl border ${active ? 'bg-purple-900/55 border-fuchsia-400' : 'bg-black/45 border-purple-500/25'} flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-purple-100">${escHtml(item.auraName)}</p>
+              <p class="text-[11px] font-hud ${unlocked ? 'text-emerald-300' : 'text-purple-400'}">LV. ${item.minLevel}+</p>
+            </div>
+            ${active
+              ? `<span class="text-[10px] font-hud font-bold px-2.5 py-1 rounded bg-fuchsia-600/80 text-white">AKTIF</span>`
+              : unlocked
+                ? `<button onclick="equipVisual(null, '${item.auraId}')" class="text-[11px] font-hud uppercase px-2.5 py-1 rounded bg-purple-800 hover:bg-purple-600 border border-purple-400/40 text-white">Pasang</button>`
+                : `<span class="text-[11px] font-hud text-purple-400/70">🔒 LV.${item.minLevel}</span>`
+            }
+          </div>`;
+      }).join('');
+    }
+
+    async function equipVisual(frameId, auraId) {
+      playSfx('quest');
+      if (frameId) state.profile.equipped_frame = frameId;
+      if (auraId) state.profile.equipped_aura = auraId;
+      localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+      renderAll();
+      if (localStorage.getItem('sl_gas_url')) {
+        try {
+          const res = await callEndpoint('SET_VISUAL_LOADOUT', { frameId, auraId });
+          state = res.data;
+          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
+          renderAll();
+        } catch (e) { alert(e.message); }
+      }
+    }
+
     function handleAvatarUpload(ev) {
       const file = ev.target.files[0];
       if (!file) return;
@@ -881,10 +1664,11 @@
       reader.readAsDataURL(file);
     }
 
-    function openIdentityModal() {
+    function openIdentityModal(defaultTab = 'IDENT') {
       document.getElementById('inpName').value = state.profile.player_name || '';
       document.getElementById('inpTitle').value = state.profile.player_title || '';
       document.getElementById('inpAvatarUrl').value = state.profile.avatar_url || '';
+      switchProfileTab(defaultTab);
       const m = document.getElementById('identityModal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -951,13 +1735,13 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // AUTO-SYNC SAAT PINDAH PERANGKAT / BUKA KEMBALI APLIKASI
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') syncData(false);
     });
     window.addEventListener('focus', () => syncData(false));
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    auraEngine.init();
     renderAll();
     syncData(false);
   </script>
