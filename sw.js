@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sl-ability-v4';
+const CACHE_NAME = 'sl-ability-v5';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
