@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#080611" />
-  <title>SOLO LEVELING SYSTEM — Ability Tracker</title>
+  <title>SOLO LEVELING SYSTEM</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +17,7 @@
       color: #f3e8ff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
     }
     .font-solo { font-family: 'Cinzel', serif; }
     .font-hud { font-family: 'Rajdhani', sans-serif; }
@@ -58,55 +59,46 @@
       color: #ffffff;
       box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #090712; }
     ::-webkit-scrollbar-thumb { background: #581c87; border-radius: 9999px; }
   </style>
 </head>
-<body class="p-3 sm:p-6 max-w-7xl mx-auto">
+<body class="p-3 sm:p-6 max-w-7xl mx-auto select-none">
 
-  <!-- HEADER -->
+  <!-- TOP HUD BAR -->
   <header class="text-center mb-6">
-    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center gap-2 text-xs font-hud uppercase tracking-widest px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-500/40 text-purple-200">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="syncText">Mode Lokal (Belum Link GAS)</span>
-        </div>
-        <span id="aiModelBadge" class="text-[11px] font-hud px-2.5 py-1 rounded-full bg-fuchsia-950/70 border border-fuchsia-500/30 text-fuchsia-200">
-          🤖 AI: gemini-3.5-flash-lite
-        </span>
-        <span class="text-[11px] font-hud px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300">
-          🔒 Anti-Bias Test-Locked
-        </span>
-      </div>
+    <div class="flex justify-between items-center mb-1">
+      <button onclick="openConfigModal()" class="inline-flex items-center gap-2 text-[11px] font-hud uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-200/90">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="syncText">STANDBY</span>
+      </button>
       <div class="flex gap-2">
-        <button onclick="syncWithGAS(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-900/50 hover:bg-purple-700/60 border border-purple-400/40 transition">
-          🔄 Sync Sheets
+        <button onclick="syncData(true)" title="Muat Ulang" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
+          <span id="refreshIcon" class="text-sm leading-none">↻</span>
         </button>
-        <button onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600/80 hover:bg-purple-500 border border-purple-300/50 shadow-lg shadow-purple-700/30 transition">
-          ⚙️ Sistem &amp; Kalibrasi
+        <button onclick="openConfigModal()" title="Pengaturan" class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-950/60 hover:bg-purple-800/60 border border-purple-500/35 text-purple-200 transition">
+          <span class="text-sm leading-none">⚙</span>
         </button>
       </div>
     </div>
 
-    <div class="py-2">
-      <p class="text-xs tracking-[0.35em] text-purple-300/80 font-hud uppercase">❖ ─── OBJECTIVE AWAKENING CONSOLE ─── ❖</p>
-      <h1 class="font-solo text-2xl sm:text-4xl font-extrabold tracking-wider text-white glow-title mt-1">
+    <div class="py-1">
+      <h1 class="font-solo text-2xl sm:text-4xl font-extrabold tracking-[0.14em] text-white glow-title">
         SOLO LEVELING SYSTEM
       </h1>
-      <p class="font-hud text-sm sm:text-base tracking-[0.25em] text-purple-300 uppercase mt-0.5">
-        TEST-LOCKED ABILITY &amp; COMPETENCY GRAPH
+      <p class="font-hud text-xs sm:text-sm tracking-[0.35em] text-purple-300/85 uppercase mt-1">
+        ABILITY TRACKER
       </p>
     </div>
   </header>
 
-  <!-- BARIS ATAS: AVATAR RUNE & MBTI + MULTI-LAYER ABILITY GRAPH -->
+  <!-- ROW 1: AVATAR & ARCHETYPE + ABILITY GRAPH -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-    <!-- AVATAR & MBTI -->
+    <!-- PLAYER & MBTI -->
     <div class="lg:col-span-4 sl-card p-5 flex flex-col justify-between">
       <div class="flex items-center gap-4">
-        <div onclick="openIdentityModal()" class="cursor-pointer relative w-28 h-28 shrink-0 flex items-center justify-center" title="Ubah Identitas & Foto">
+        <div onclick="openIdentityModal()" class="cursor-pointer relative w-28 h-28 shrink-0 flex items-center justify-center">
           <div class="absolute inset-0 rounded-full rune-ring"></div>
           <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-purple-400 bg-gradient-to-b from-purple-900 via-indigo-950 to-black flex items-center justify-center shadow-inner">
             <img id="avatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
@@ -121,23 +113,23 @@
 
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-hud uppercase tracking-widest text-purple-300/80">PLAYER</span>
-            <button onclick="openIdentityModal()" class="text-xs text-purple-300 hover:text-white underline">Edit Identitas</button>
+            <span class="text-[11px] font-hud uppercase tracking-[0.2em] text-purple-300/75">HUNTER</span>
+            <button onclick="openIdentityModal()" class="text-xs text-purple-300/80 hover:text-white px-1.5">✎</button>
           </div>
-          <h2 id="playerName" class="font-solo text-xl font-bold text-white truncate">Shadow Scholar</h2>
-          <p id="playerTitle" class="text-xs text-purple-300/80 truncate mb-2">Hunter Akademik &amp; Klinis</p>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-950/90 border border-purple-400/50">
-            <span class="text-xs text-purple-300 font-hud">MBTI:</span>
-            <span id="mbtiBadge" class="font-hud font-bold text-sm text-fuchsia-300 tracking-wider">UNCALIBRATED</span>
+          <h2 id="playerName" class="font-solo text-xl font-bold text-white truncate">PLAYER</h2>
+          <p id="playerTitle" class="text-xs text-purple-300/80 truncate mb-2.5">—</p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-950/90 border border-purple-400/45">
+            <span class="text-xs text-purple-300 font-hud tracking-wider">MBTI</span>
+            <span id="mbtiBadge" class="font-hud font-bold text-sm text-fuchsia-300 tracking-wider">—</span>
           </div>
         </div>
       </div>
 
       <div class="mt-5 pt-4 border-t border-purple-500/20 space-y-2.5">
-        <div class="flex justify-between items-center gap-2">
-          <span class="text-xs font-hud uppercase tracking-widest text-purple-300">COGNITIVE ARCHETYPE (5 POROS)</span>
-          <button onclick="launchPsychExam('MBTI')" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 border border-purple-300/40 text-white shadow">
-            🎭 Tes MBTI (20 Soal)
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-solo tracking-wider text-purple-200">ARCHETYPE</span>
+          <button onclick="launchPsychExam('MBTI')" class="text-[11px] font-hud uppercase tracking-wider font-semibold px-3 py-1 rounded-md bg-purple-800/70 hover:bg-purple-600 border border-purple-400/40 text-white transition">
+            Uji MBTI
           </button>
         </div>
         <div id="mbtiBars" class="space-y-2 text-xs font-hud"></div>
@@ -147,16 +139,13 @@
     <!-- RADAR GRAPH -->
     <div class="lg:col-span-8 sl-card p-5 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h3 class="font-solo text-base sm:text-lg font-bold text-purple-100 tracking-wide">ABILITY RADAR GRAPH</h3>
-          <p class="text-xs text-purple-300/75">Seluruh titik jaring bergerak murni berdasarkan hasil tes objektif di PWA atau Bot Telegram</p>
-        </div>
+        <h3 class="font-solo text-base sm:text-lg font-bold text-purple-100 tracking-wider">ABILITY GRAPH</h3>
         <div class="flex flex-wrap gap-1.5" id="radarTabs">
           <button onclick="switchRadar('OVERVIEW')" data-tab="OVERVIEW" class="tab-btn active text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Overview</button>
-          <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">MBTI/IQ/EQ/AQ</button>
-          <button onclick="switchRadar('KULIAH')" data-tab="KULIAH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">10 Mata Kuliah</button>
+          <button onclick="switchRadar('PSYCH')" data-tab="PSYCH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Psikometrik</button>
+          <button onclick="switchRadar('KULIAH')" data-tab="KULIAH" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Perkuliahan</button>
           <button onclick="switchRadar('PK')" data-tab="PK" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">PK 1–5</button>
-          <button onclick="switchRadar('TAMBAHAN')" data-tab="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Bidang Tambahan</button>
+          <button onclick="switchRadar('TAMBAHAN')" data-tab="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-2.5 py-1 rounded-lg border border-purple-500/40 text-purple-200">Spesialisasi</button>
         </div>
       </div>
       <div class="relative flex-1 min-h-[290px] sm:min-h-[330px] flex items-center justify-center">
@@ -165,23 +154,20 @@
     </div>
   </section>
 
-  <!-- BARIS TENGAH: TEST-LOCKED PSYCHOMETRICS (IQ/EQ/AQ) + SKILL TREE -->
+  <!-- ROW 2: CHARACTER STATS + COMPETENCY MASTERY -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
     <div class="lg:col-span-4 space-y-5">
       <div class="sl-card p-5 space-y-4">
         <div class="flex justify-between items-center border-b border-purple-500/20 pb-2">
-          <div>
-            <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">PSYCHOMETRIC INDICES</h3>
-            <p class="text-[11px] text-purple-300/70">Kalibrasi Moving Average • Anti-Input Manual</p>
-          </div>
+          <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">CHARACTER</h3>
           <span id="levelText" class="font-hud font-bold text-lg text-fuchsia-300">LV. 1</span>
         </div>
 
-        <!-- XP -->
+        <!-- EXP -->
         <div>
           <div class="flex justify-between text-xs font-hud mb-1">
-            <span class="text-purple-300">EXPERIENCE (XP)</span>
-            <span id="xpText" class="text-purple-100">0 / 300 XP</span>
+            <span class="text-purple-300 tracking-wider">EXP</span>
+            <span id="xpText" class="text-purple-100">0 / 300</span>
           </div>
           <div class="h-2 rounded-full neon-bar-bg overflow-hidden">
             <div id="xpBar" class="h-full neon-bar-fill" style="width: 3%"></div>
@@ -191,10 +177,10 @@
         <!-- IQ -->
         <div class="pt-1">
           <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-200 font-semibold">🧩 IQ (Logika + Timer)</span>
-            <div class="flex items-center gap-2">
-              <span id="iqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
-              <button onclick="launchPsychExam('IQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes IQ</button>
+            <span class="text-purple-100 font-semibold tracking-wider">IQ</span>
+            <div class="flex items-center gap-2.5">
+              <span id="iqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+              <button onclick="launchPsychExam('IQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
             </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
@@ -205,10 +191,10 @@
         <!-- EQ -->
         <div>
           <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-200 font-semibold">💜 EQ (Situasional SJT)</span>
-            <div class="flex items-center gap-2">
-              <span id="eqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
-              <button onclick="launchPsychExam('EQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes EQ</button>
+            <span class="text-purple-100 font-semibold tracking-wider">EQ</span>
+            <div class="flex items-center gap-2.5">
+              <span id="eqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+              <button onclick="launchPsychExam('EQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
             </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
@@ -219,10 +205,10 @@
         <!-- AQ -->
         <div>
           <div class="flex justify-between items-center text-xs font-hud mb-1.5">
-            <span class="text-purple-200 font-semibold">🔥 AQ (Ketahanan CORE)</span>
-            <div class="flex items-center gap-2">
-              <span id="aqText" class="text-fuchsia-300 font-bold">BELUM DIUJI</span>
-              <button onclick="launchPsychExam('AQ')" class="px-2 py-0.5 rounded bg-purple-800/80 hover:bg-purple-600 border border-purple-400/40 text-[11px] text-white">⚡ Tes AQ</button>
+            <span class="text-purple-100 font-semibold tracking-wider">AQ</span>
+            <div class="flex items-center gap-2.5">
+              <span id="aqText" class="text-fuchsia-300 font-bold text-sm">—</span>
+              <button onclick="launchPsychExam('AQ')" class="px-2.5 py-0.5 rounded bg-purple-800/75 hover:bg-purple-600 border border-purple-400/40 text-[11px] uppercase tracking-wider text-white transition">Uji</button>
             </div>
           </div>
           <div class="h-2.5 rounded-full neon-bar-bg overflow-hidden">
@@ -233,27 +219,24 @@
 
       <div class="sl-card p-5 flex items-center justify-between">
         <div>
-          <p class="font-solo text-xs tracking-widest text-purple-300">SKILL POINTS EARNED</p>
-          <p id="spValue" class="font-hud text-3xl font-bold text-white glow-title mt-1">0 SP</p>
-          <p id="lulusSummary" class="text-xs text-purple-300/80 mt-0.5">0 / 60 Sub-Kompetensi Lulus</p>
+          <p class="font-solo text-xs tracking-widest text-purple-300">SKILL POINTS</p>
+          <p id="spValue" class="font-hud text-3xl font-bold text-white glow-title mt-1">0</p>
+          <p id="lulusSummary" class="text-xs font-hud tracking-wider text-purple-300/80 mt-0.5">0 / 0 KOMPETENSI</p>
         </div>
-        <div class="w-14 h-14 rounded-xl bg-purple-900/50 border border-purple-400/40 flex items-center justify-center text-3xl shadow-inner">
+        <div class="w-12 h-12 rounded-xl bg-purple-900/45 border border-purple-400/35 flex items-center justify-center text-2xl shadow-inner">
           💠
         </div>
       </div>
     </div>
 
-    <!-- SKILL TREE -->
+    <!-- MASTERY BARS -->
     <div class="lg:col-span-8 sl-card p-5 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-3 mb-4">
-        <div>
-          <h3 class="font-solo text-base font-bold text-purple-100">SKILL TREE &amp; CURRICULUM MASTERY</h3>
-          <p class="text-xs text-purple-300/75">Klik bidang untuk mempelajari modul AI atau menempuh ujian validasi sub-kompetensi</p>
-        </div>
+        <h3 class="font-solo text-base font-bold text-purple-100 tracking-wider">MASTERY</h3>
         <div class="flex gap-1.5" id="listTabs">
-          <button onclick="switchListGroup('KULIAH')" data-lgroup="KULIAH" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">🎓 10 Mata Kuliah</button>
-          <button onclick="switchListGroup('PK')" data-lgroup="PK" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">🩺 PK 1 – PK 5</button>
-          <button onclick="switchListGroup('TAMBAHAN')" data-lgroup="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">🔮 Bidang Tambahan</button>
+          <button onclick="switchListGroup('KULIAH')" data-lgroup="KULIAH" class="tab-btn active text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Perkuliahan</button>
+          <button onclick="switchListGroup('PK')" data-lgroup="PK" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">PK 1–5</button>
+          <button onclick="switchListGroup('TAMBAHAN')" data-lgroup="TAMBAHAN" class="tab-btn text-xs font-hud uppercase px-3 py-1 rounded-lg border border-purple-500/40">Spesialisasi</button>
         </div>
       </div>
 
@@ -261,54 +244,41 @@
     </div>
   </section>
 
-  <!-- BARIS BAWAH: TAMBAH BIDANG DINAMIS + RIWAYAT TES -->
+  <!-- ROW 3: ADD DOMAIN + QUEST HISTORY -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <div class="lg:col-span-5 sl-card p-5">
-      <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-1">SKILL DOMAIN EXPANSION (+ BIDANG BARU)</h3>
-      <p class="text-xs text-purple-300/80 mb-4">Masukkan bidang baru (misal: <b>AK3 Umum</b>). Gemini Flash-Lite otomatis membedah 6 sub-kompetensi dan menyinkronkannya ke Bot Telegram.</p>
-
-      <div class="flex gap-2 mb-3">
-        <input id="newDomainInput" type="text" placeholder="Contoh: AK3 Umum, BTCLS, HIPERKES..." class="flex-1 bg-black/50 border border-purple-500/40 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400" />
-        <button id="btnAddDomain" onclick="addNewDomain()" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-500 text-white shadow-lg shadow-purple-700/30 transition">
+    <div class="lg:col-span-5 sl-card p-5 flex flex-col justify-center">
+      <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">TAMBAH BIDANG</h3>
+      <div class="flex gap-2">
+        <input id="newDomainInput" type="text" placeholder="Nama bidang kompetensi..." onkeydown="if(event.key==='Enter')addNewDomain()" class="flex-1 bg-black/50 border border-purple-500/40 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400 select-text" />
+        <button id="btnAddDomain" onclick="addNewDomain()" class="px-4 py-2.5 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-500 text-white shadow-lg shadow-purple-700/30 transition shrink-0">
           + Tambah
         </button>
-      </div>
-
-      <div class="flex flex-wrap gap-2 text-xs">
-        <span class="text-purple-400 self-center">Preset Cepat:</span>
-        <button onclick="quickFillDomain('AK3 Umum')" class="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 hover:border-purple-300 text-purple-200">⚡ AK3 Umum</button>
-        <button onclick="quickFillDomain('BTCLS Keperawatan')" class="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 hover:border-purple-300 text-purple-200">🚑 BTCLS</button>
-        <button onclick="quickFillDomain('HIPERKES')" class="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 hover:border-purple-300 text-purple-200">🏭 HIPERKES</button>
       </div>
     </div>
 
     <div class="lg:col-span-7 sl-card p-5">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100">QUEST &amp; OBJECTIVE CALIBRATION LOGS</h3>
-        <span class="text-xs font-hud text-purple-300/80">Sinkron Dua Arah (Telegram ⇄ PWA)</span>
-      </div>
-      <div id="questLogs" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+      <h3 class="font-solo text-sm font-bold tracking-wider text-purple-100 mb-3">RIWAYAT</h3>
+      <div id="questLogs" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
     </div>
   </section>
 
-  <!-- MODAL RUANG UJIAN PSIKOMETRIK OBJEKTIF (SATU SOAL PER LAYAR + TIMER) -->
+  <!-- MODAL EVALUASI PSIKOMETRIK -->
   <div id="psychExamModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-2xl w-full p-5 sm:p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-3">
         <div>
-          <p id="pExamBadge" class="text-xs font-hud uppercase tracking-widest text-fuchsia-300">SYSTEM CALIBRATION CHAMBER</p>
-          <h3 id="pExamTitle" class="font-solo text-base sm:text-lg font-bold text-white">Menyiapkan Instrumen...</h3>
+          <p class="text-[11px] font-hud uppercase tracking-[0.25em] text-fuchsia-300">EVALUASI</p>
+          <h3 id="pExamTitle" class="font-solo text-base sm:text-lg font-bold text-white">Menyiapkan...</h3>
         </div>
-        <button onclick="abortPsychExam()" class="text-xs px-2.5 py-1 rounded bg-rose-950/70 border border-rose-500/40 text-rose-300 hover:text-white">Batalkan</button>
+        <button onclick="abortPsychExam()" class="text-purple-300 hover:text-white text-lg px-2">✕</button>
       </div>
 
-      <!-- Timer Bar -->
       <div id="pTimerWrap" class="hidden space-y-1">
         <div class="flex justify-between text-xs font-hud">
-          <span id="pProgressTxt" class="text-purple-200 font-semibold">SOAL 1 / 12</span>
-          <span id="pTimerTxt" class="text-amber-300 font-bold">⏱️ 45d</span>
+          <span id="pProgressTxt" class="text-purple-200 font-semibold">1 / 12</span>
+          <span id="pTimerTxt" class="text-amber-300 font-bold">45s</span>
         </div>
-        <div class="h-2 rounded-full bg-purple-950 overflow-hidden border border-purple-500/30">
+        <div class="h-1.5 rounded-full bg-purple-950 overflow-hidden border border-purple-500/30">
           <div id="pTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-fuchsia-400 to-rose-500 transition-all duration-300" style="width: 100%"></div>
         </div>
       </div>
@@ -317,7 +287,7 @@
     </div>
   </div>
 
-  <!-- MODAL SUB-KOMPETENSI AKADEMIK / PK -->
+  <!-- MODAL SUB-KOMPETENSI -->
   <div id="subModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-3xl w-full max-h-[90vh] flex flex-col p-5">
       <div class="flex justify-between items-start border-b border-purple-500/30 pb-3">
@@ -325,98 +295,87 @@
           <p id="modalDomainGroup" class="text-xs font-hud uppercase tracking-widest text-purple-300"></p>
           <h3 id="modalDomainTitle" class="font-solo text-lg font-bold text-white"></h3>
         </div>
-        <button onclick="closeSubModal()" class="text-purple-300 hover:text-white text-xl leading-none">✕</button>
+        <button onclick="closeSubModal()" class="text-purple-300 hover:text-white text-xl leading-none px-1">✕</button>
       </div>
-      <div id="modalBody" class="py-4 overflow-y-auto space-y-3 flex-1 text-sm"></div>
+      <div id="modalBody" class="py-4 overflow-y-auto space-y-3 flex-1 text-sm select-text"></div>
     </div>
   </div>
 
-  <!-- MODAL EDIT IDENTITAS SAJA (TANPA INPUT SKOR PSIKOMETRIK) -->
+  <!-- MODAL PROFIL -->
   <div id="identityModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="sl-card max-w-md w-full p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
-        <h3 class="font-solo text-base font-bold text-white">IDENTITAS KARAKTER</h3>
+        <h3 class="font-solo text-base font-bold text-white">PROFIL</h3>
         <button onclick="closeIdentityModal()" class="text-purple-300 hover:text-white">✕</button>
-      </div>
-      <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200">
-        🔒 <b>Mode Anti-Bias Aktif:</b> Skor MBTI, IQ, EQ, dan AQ tidak dapat diisi manual dan hanya berubah berdasarkan hasil evaluasi objektif.
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-purple-300 mb-1">Nama Karakter</label>
-          <input id="inpName" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
+          <label class="block text-purple-300 mb-1">Nama</label>
+          <input id="inpName" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
         </div>
         <div>
-          <label class="block text-purple-300 mb-1">Title / Gelar</label>
-          <input id="inpTitle" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
+          <label class="block text-purple-300 mb-1">Gelar</label>
+          <input id="inpTitle" type="text" class="w-full bg-black/50 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
         </div>
         <div>
-          <label class="block text-purple-300 mb-1">Foto Profil / Avatar</label>
+          <label class="block text-purple-300 mb-1">Foto Profil</label>
           <div class="flex gap-2">
-            <input id="inpAvatarUrl" type="text" placeholder="URL gambar atau unggah file..." class="flex-1 bg-black/50 border border-purple-500/40 rounded px-3 py-2 text-white" />
-            <label class="cursor-pointer px-3 py-2 rounded bg-purple-800/70 hover:bg-purple-700 border border-purple-400/40 text-white shrink-0">
-              📷 File
+            <input id="inpAvatarUrl" type="text" placeholder="URL atau pilih gambar..." class="flex-1 bg-black/50 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
+            <label class="cursor-pointer px-3 py-2 rounded-lg bg-purple-800/70 hover:bg-purple-700 border border-purple-400/40 text-white shrink-0">
+              Pilih
               <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </label>
           </div>
         </div>
       </div>
       <button onclick="saveIdentityOnly()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-purple-600 hover:bg-purple-500 text-white">
-        💾 Simpan Identitas
+        Simpan
       </button>
     </div>
   </div>
 
-  <!-- MODAL KONFIGURASI GAS, MODEL LITE, & RESET KALIBRASI -->
+  <!-- MODAL PENGATURAN SISTEM (TERSEMBUNYI & DISAMARKAN) -->
   <div id="configModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="sl-card max-w-lg w-full p-5 space-y-4">
+    <div class="sl-card max-w-md w-full p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-purple-500/30 pb-2">
-        <h3 class="font-solo text-base font-bold text-white">SISTEM, MODEL AI &amp; RESET KALIBRASI</h3>
+        <h3 class="font-solo text-base font-bold text-white">PENGATURAN</h3>
         <button onclick="closeConfigModal()" class="text-purple-300 hover:text-white">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-purple-300 mb-1">Google Apps Script Web App URL (Berakhiran <code>/exec</code>)</label>
-          <input id="cfgGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-black/60 border border-purple-500/40 rounded px-3 py-2 text-white" />
+          <label class="block text-purple-300 mb-1">Tautan Sinkronisasi</label>
+          <div class="flex gap-2">
+            <input id="cfgGasUrl" type="password" placeholder="••••••••••••••••••••••••" class="flex-1 bg-black/60 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
+            <button type="button" onclick="toggleUrlMask()" class="px-3 py-2 rounded-lg bg-purple-950 border border-purple-500/40 text-purple-200">👁</button>
+          </div>
         </div>
         <div>
-          <label class="block text-purple-300 mb-1">PIN Keamanan Aplikasi (Opsional)</label>
-          <input id="cfgPin" type="password" placeholder="Kosongkan jika tidak dipakai" class="w-full bg-black/60 border border-purple-500/40 rounded px-3 py-2 text-white" />
-        </div>
-        <div>
-          <label class="block text-purple-300 mb-1">Model Utama Gemini AI</label>
-          <select id="cfgModel" class="w-full bg-black/80 border border-purple-500/40 rounded px-3 py-2 text-white">
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Direkomendasikan — Cepat &amp; Stabil)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Alternatif Lite)</option>
-            <option value="gemini-3.7-flash">gemini-3.7-flash (Flash Generasi Baru)</option>
-            <option value="gemini-3.5-flash">gemini-3.5-flash (Flash Standar)</option>
-          </select>
+          <label class="block text-purple-300 mb-1">Kode Akses</label>
+          <input id="cfgPin" type="password" placeholder="Opsional" class="w-full bg-black/60 border border-purple-500/40 rounded-lg px-3 py-2 text-white select-text" />
         </div>
       </div>
       <button onclick="saveConfigAndSync()" class="w-full py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">
-        🔗 Simpan &amp; Sinkronkan
+        Simpan &amp; Hubungkan
       </button>
 
       <div class="pt-3 border-t border-purple-500/20">
-        <button onclick="resetPsychToZero()" class="w-full py-2 rounded-lg text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-rose-200">
-          🧹 Reset Skor Lama (MBTI/IQ/EQ/AQ) ke 0 / UNCALIBRATED
+        <button onclick="resetPsychToZero()" class="w-full py-2 rounded-lg text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/35 text-rose-200/90">
+          Reset Kalibrasi Psikometrik
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    // BASELINE MURNI 0 / UNCALIBRATED (BEBAS BIAS AWAL)
     const DEFAULT_DATA = {
       profile: {
-        player_name: 'Shadow Scholar', player_title: 'Hunter Akademik & Klinis',
+        player_name: 'PLAYER', player_title: '—',
         level: 1, xp: 0, skill_points: 0, rank: 'E',
         mbti_type: 'UNCALIBRATED', mbti_i: 0, mbti_n: 0, mbti_t: 0, mbti_j: 0, mbti_a: 0, mbti_variant: '', mbti_tests_count: 0,
         iq_score: 0, iq_tests_count: 0,
         eq_score: 0, eq_tests_count: 0,
         aq_score: 0, aq_tests_count: 0,
-        avatar_url: '',
-        active_ai_model: 'gemini-3.5-flash-lite', configured_ai_model: 'gemini-3.5-flash-lite'
+        avatar_url: ''
       },
       domains: [],
       logs: []
@@ -427,15 +386,14 @@
     let currentListGroup = 'KULIAH';
     let radarChart = null;
     let activeSubQuiz = null;
-
-    // STATE UJIAN PSIKOMETRIK BER-TIMER
     let pExam = null;
     let pTimerId = null;
+    let lastSyncTs = 0;
 
-    async function callGAS(action, extra = {}) {
+    async function callEndpoint(action, extra = {}) {
       const url = localStorage.getItem('sl_gas_url') || '';
       const pin = localStorage.getItem('sl_gas_pin') || '';
-      if (!url) throw new Error('URL GAS belum dihubungkan. Klik ⚙️ Sistem & Kalibrasi di pojok kanan atas.');
+      if (!url) throw new Error('Tautan sinkronisasi belum diatur pada menu Pengaturan (⚙).');
 
       const res = await fetch(url, {
         method: 'POST',
@@ -443,43 +401,57 @@
         body: JSON.stringify({ action, pin, ...extra })
       });
       const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'Terjadi kesalahan pada server GAS');
+      if (!json.ok) throw new Error(json.error || 'Permintaan gagal diproses.');
       return json;
     }
 
-    async function syncWithGAS(showAlert = false) {
+    async function syncData(manual = false) {
       const url = localStorage.getItem('sl_gas_url') || '';
       const dot = document.getElementById('syncDot');
       const txt = document.getElementById('syncText');
-      if (!url) return;
+      const icon = document.getElementById('refreshIcon');
+      if (!url) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'OFFLINE';
+        return;
+      }
+      if (!manual && Date.now() - lastSyncTs < 4000) return;
 
       try {
-        txt.textContent = 'Menyinkronkan...';
-        const res = await callGAS('GET_ALL_DATA');
+        icon.classList.add('animate-spin');
+        const res = await callEndpoint('GET_ALL_DATA');
         state = res.data;
+        lastSyncTs = Date.now();
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.textContent = 'Tersambung ke GAS & Bot Telegram';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        txt.textContent = 'ONLINE';
         renderAll();
       } catch (err) {
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        txt.textContent = 'Gagal Sync GAS';
-        if (showAlert) alert(err.message);
+        txt.textContent = 'OFFLINE';
+        if (manual) alert(err.message);
+      } finally {
+        icon.classList.remove('animate-spin');
       }
+    }
+
+    function cleanLogTitle(raw) {
+      return String(raw || '')
+        .replace(/\(Sesi:[^)]*Kalibrasi:\s*(\d+)\)/gi, '($1)')
+        .replace(/Moving Average/gi, '')
+        .trim();
     }
 
     function renderAll() {
       const p = state.profile;
-      document.getElementById('playerName').textContent = p.player_name || 'Shadow Scholar';
-      document.getElementById('playerTitle').textContent = p.player_title || 'Hunter';
+      const pName = (!p.player_name || p.player_name === 'Shadow Scholar') ? p.player_name || 'PLAYER' : p.player_name;
+      document.getElementById('playerName').textContent = pName;
+      document.getElementById('playerTitle').textContent = p.player_title || '—';
       document.getElementById('rankBadge').textContent = `RANK ${p.rank || 'E'}`;
       document.getElementById('levelText').textContent = `LV. ${p.level || 1}`;
-      document.getElementById('aiModelBadge').textContent = `🤖 AI: ${p.active_ai_model || 'gemini-3.5-flash-lite'}`;
 
       const isMbtiCalibrated = p.mbti_type && p.mbti_type !== 'UNCALIBRATED' && Number(p.mbti_tests_count || 0) > 0;
-      document.getElementById('mbtiBadge').textContent = isMbtiCalibrated
-        ? `${p.mbti_type} (${p.mbti_tests_count}x Uji)`
-        : 'BELUM DIUJI';
+      document.getElementById('mbtiBadge').textContent = isMbtiCalibrated ? p.mbti_type : '—';
 
       const avImg = document.getElementById('avatarImg');
       const avFb = document.getElementById('avatarFallback');
@@ -490,56 +462,47 @@
       }
 
       const xpMod = (Number(p.xp) || 0) % 300;
-      document.getElementById('xpText').textContent = `${xpMod} / 300 XP (Total ${p.xp || 0})`;
+      document.getElementById('xpText').textContent = `${xpMod} / 300`;
       document.getElementById('xpBar').style.width = `${Math.max(3, Math.round((xpMod / 300) * 100))}%`;
 
-      const setPsychMetric = (idTxt, idBar, val, cnt) => {
+      const setPsychMetric = (idTxt, idBar, val) => {
         const v = Number(val) || 0;
-        const c = Number(cnt) || 0;
         if (v <= 0) {
-          document.getElementById(idTxt).textContent = 'BELUM DIUJI';
+          document.getElementById(idTxt).textContent = '—';
           document.getElementById(idBar).style.width = '0%';
         } else {
-          document.getElementById(idTxt).textContent = `${v} / 145 (${c || 1}x)`;
+          document.getElementById(idTxt).textContent = String(v);
           document.getElementById(idBar).style.width = `${Math.min(100, Math.round((v / 145) * 100))}%`;
         }
       };
-      setPsychMetric('iqText', 'iqBar', p.iq_score, p.iq_tests_count);
-      setPsychMetric('eqText', 'eqBar', p.eq_score, p.eq_tests_count);
-      setPsychMetric('aqText', 'aqBar', p.aq_score, p.aq_tests_count);
+      setPsychMetric('iqText', 'iqBar', p.iq_score);
+      setPsychMetric('eqText', 'eqBar', p.eq_score);
+      setPsychMetric('aqText', 'aqBar', p.aq_score);
 
-      document.getElementById('spValue').textContent = `${p.skill_points || 0} SP`;
+      document.getElementById('spValue').textContent = String(p.skill_points || 0);
       let totalSub = 0, lulusSub = 0;
       (state.domains || []).forEach(d => d.subs.forEach(s => { totalSub++; if (s.lulus) lulusSub++; }));
-      document.getElementById('lulusSummary').textContent = `${lulusSub} / ${totalSub} Sub-Kompetensi Lulus`;
+      document.getElementById('lulusSummary').textContent = `${lulusSub} / ${totalSub} KOMPETENSI`;
 
-      // 5 Bar MBTI
-      if (!isMbtiCalibrated) {
-        document.getElementById('mbtiBars').innerHTML = `
-          <div class="p-3 rounded-lg bg-purple-950/40 border border-dashed border-purple-500/30 text-center text-purple-300/80">
-            Belum terkalibrasi. Klik <b>🎭 Tes MBTI (20 Soal)</b> di atas atau uji melalui Bot Telegram untuk memetakan 5 poros kognitifmu secara objektif.
+      const axes = [
+        { l: 'E', r: 'I', val: isMbtiCalibrated ? Number(p.mbti_i || 50) : 0 },
+        { l: 'S', r: 'N', val: isMbtiCalibrated ? Number(p.mbti_n || 50) : 0 },
+        { l: 'F', r: 'T', val: isMbtiCalibrated ? Number(p.mbti_t || 50) : 0 },
+        { l: 'P', r: 'J', val: isMbtiCalibrated ? Number(p.mbti_j || 50) : 0 },
+        { l: 'T', r: 'A', val: isMbtiCalibrated ? Number(p.mbti_a || 50) : 0 }
+      ];
+      document.getElementById('mbtiBars').innerHTML = axes.map(ax => {
+        const dom = !isMbtiCalibrated ? '—' : (ax.val >= 50 ? `${ax.r} ${ax.val}%` : `${ax.l} ${100 - ax.val}%`);
+        return `
+          <div>
+            <div class="flex justify-between text-[11px] text-purple-200/90 mb-0.5">
+              <span>${ax.l}</span><span class="text-fuchsia-300 font-bold">${dom}</span><span>${ax.r}</span>
+            </div>
+            <div class="h-1.5 rounded-full neon-bar-bg overflow-hidden">
+              <div class="h-full neon-bar-fill" style="width:${isMbtiCalibrated ? ax.val : 0}%"></div>
+            </div>
           </div>`;
-      } else {
-        const axes = [
-          { l: 'E', r: 'I', val: Number(p.mbti_i || 50) },
-          { l: 'S', r: 'N', val: Number(p.mbti_n || 50) },
-          { l: 'F', r: 'T', val: Number(p.mbti_t || 50) },
-          { l: 'P', r: 'J', val: Number(p.mbti_j || 50) },
-          { l: 'T', r: 'A', val: Number(p.mbti_a || 50) }
-        ];
-        document.getElementById('mbtiBars').innerHTML = axes.map(ax => {
-          const dom = ax.val >= 50 ? `${ax.r} (${ax.val}%)` : `${ax.l} (${100 - ax.val}%)`;
-          return `
-            <div>
-              <div class="flex justify-between text-[11px] text-purple-200 mb-0.5">
-                <span>${ax.l}</span><span class="text-fuchsia-300 font-bold">${dom}</span><span>${ax.r}</span>
-              </div>
-              <div class="h-1.5 rounded-full neon-bar-bg overflow-hidden">
-                <div class="h-full neon-bar-fill" style="width:${ax.val}%"></div>
-              </div>
-            </div>`;
-        }).join('');
-      }
+      }).join('');
 
       renderRadar();
       renderDomainList();
@@ -558,10 +521,10 @@
       const isMbtiOk = p.mbti_type && p.mbti_type !== 'UNCALIBRATED' && Number(p.mbti_tests_count || 0) > 0;
 
       if (currentRadarTab === 'OVERVIEW') {
-        labels = ['Kapasitas IQ', 'Empati EQ', 'Keperawatan PK 1–5', '10 Mata Kuliah', 'Bidang Tambahan', 'Ketahanan AQ'];
+        labels = ['IQ', 'EQ', 'PK 1–5', 'Perkuliahan', 'Spesialisasi', 'AQ'];
         values = [normPsych(p.iq_score), normPsych(p.eq_score), avgGrp('PK'), avgGrp('KULIAH'), avgGrp('TAMBAHAN'), normPsych(p.aq_score)];
       } else if (currentRadarTab === 'PSYCH') {
-        labels = ['IQ Index', 'EQ Index', 'AQ Index', 'Poros I/E', 'Poros N/S', 'Poros T/F', 'Poros J/P'];
+        labels = ['IQ', 'EQ', 'AQ', 'I / E', 'N / S', 'T / F', 'J / P'];
         values = [
           normPsych(p.iq_score),
           normPsych(p.eq_score),
@@ -580,13 +543,13 @@
           labels = tb.map(d => d.label_pendek);
           values = tb.map(d => d.skor_rata);
         } else {
-          labels = ['Tambah Bidang', 'Misal: AK3 Umum', 'Sinkron Otomatis'];
-          values = [0, 0, 0];
+          labels = ['—', '—', '—', '—', '—', '—'];
+          values = [0, 0, 0, 0, 0, 0];
         }
       } else {
         const list = domains.filter(d => d.grup === currentRadarTab);
-        labels = list.length ? list.map(d => d.label_pendek) : ['Sync GAS Dahulu', 'Data Kosong', 'Klik Sync'];
-        values = list.length ? list.map(d => d.skor_rata) : [0, 0, 0];
+        labels = list.length ? list.map(d => d.label_pendek) : ['—', '—', '—', '—', '—'];
+        values = list.length ? list.map(d => d.skor_rata) : [0, 0, 0, 0, 0];
       }
 
       const ctx = document.getElementById('abilityRadar').getContext('2d');
@@ -596,7 +559,6 @@
         data: {
           labels,
           datasets: [{
-            label: 'Mastery',
             data: values,
             backgroundColor: 'rgba(168, 85, 247, 0.28)',
             borderColor: '#c084fc',
@@ -628,7 +590,7 @@
       const container = document.getElementById('domainListContainer');
       const items = (state.domains || []).filter(d => d.grup === currentListGroup);
       if (!items.length) {
-        container.innerHTML = `<div class="p-6 text-center text-purple-300/70 text-xs border border-dashed border-purple-500/30 rounded-xl">Klik <b>🔄 Sync Sheets</b> untuk memuat kurikulum atau tambahkan bidang baru seperti <b>AK3 Umum</b> di bawah.</div>`;
+        container.innerHTML = `<div class="py-10 text-center text-purple-300/50 text-xs font-hud uppercase tracking-widest">Belum ada bidang terdaftar</div>`;
         return;
       }
 
@@ -637,7 +599,7 @@
         if (d.grup === 'PK' && d.id_bidang !== 'PK1') {
           const prevNum = Number(d.id_bidang.replace('PK', '')) - 1;
           const prev = state.domains.find(x => x.id_bidang === 'PK' + prevNum);
-          if (prev && prev.skor_rata < 70) lockBadge = `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300">🔒 Syarat PK ${prevNum} ≥ 70%</span>`;
+          if (prev && prev.skor_rata < 70) lockBadge = `<span class="text-[10px] font-hud px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300">🔒 PK ${prevNum}</span>`;
         }
         const lulusCnt = d.subs.filter(s => s.lulus).length;
         return `
@@ -660,21 +622,21 @@
     function renderLogs() {
       const box = document.getElementById('questLogs');
       if (!state.logs || !state.logs.length) {
-        box.innerHTML = `<p class="text-purple-300/60 py-3">Belum ada riwayat kalibrasi. Mulai tes MBTI/IQ/EQ/AQ atau uji sub-kompetensi kuliah.</p>`;
+        box.innerHTML = `<p class="text-purple-300/45 py-4 text-center font-hud uppercase tracking-widest">Belum ada aktivitas</p>`;
         return;
       }
       box.innerHTML = state.logs.map(l => `
-        <div class="flex justify-between items-center p-2 rounded-lg bg-black/40 border border-purple-500/20">
+        <div class="flex justify-between items-center p-2.5 rounded-lg bg-black/40 border border-purple-500/20">
           <div class="truncate pr-2">
-            <span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-900/70 text-purple-200 mr-1">${escHtml(l.sumber)}</span>
-            <b class="text-purple-100">${escHtml(l.nama_item)}</b> <span class="text-purple-400">(${escHtml(l.kategori)})</span>
+            <b class="text-purple-100">${escHtml(cleanLogTitle(l.nama_item))}</b>
+            <span class="text-purple-400 ml-1">• ${escHtml(l.kategori)}</span>
           </div>
-          <span class="font-hud font-bold shrink-0 text-emerald-300">${escHtml(l.status)} • +${l.xp_dapat} XP</span>
+          <span class="font-hud font-bold shrink-0 text-emerald-300">+${l.xp_dapat} EXP</span>
         </div>`).join('');
     }
 
     // ========================================================================
-    // MESIN RUANG UJIAN PSIKOMETRIK OBJEKTIF (PWA)
+    // EVALUASI PSIKOMETRIK
     // ========================================================================
 
     async function launchPsychExam(tipe) {
@@ -685,22 +647,19 @@
 
       modal.classList.remove('hidden'); modal.classList.add('flex');
       timerWrap.classList.add('hidden');
-      document.getElementById('pExamTitle').textContent = `Menyiapkan Instrumen Objektif ${tipe}...`;
-      body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8">⏳ Gemini Flash-Lite sedang merakit soal &amp; mengacak bobot di server...</p>`;
+      document.getElementById('pExamTitle').textContent = `Evaluasi ${tipe}`;
+      body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8 font-hud tracking-wider uppercase">Menyiapkan instrumen evaluasi...</p>`;
 
       try {
-        const res = await callGAS('GEN_PSYCH_TEST', { tipe });
+        const res = await callEndpoint('GEN_PSYCH_TEST', { tipe });
         pExam = {
           token: res.pack.token,
           tipe: res.pack.tipe,
-          title: res.pack.title,
           items: res.pack.items,
           idx: 0,
           responses: [],
-          qStartMs: 0,
-          remSec: 0
+          qStartMs: 0
         };
-        document.getElementById('pExamTitle').textContent = pExam.title;
         renderPsychStep();
       } catch (err) {
         body.innerHTML = `<div class="p-4 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-center">${escHtml(err.message)}</div>`;
@@ -714,10 +673,9 @@
 
       const timerWrap = document.getElementById('pTimerWrap');
       timerWrap.classList.remove('hidden');
-      document.getElementById('pProgressTxt').textContent = `SOAL ${pExam.idx + 1} / ${tot}  •  [${item.tier}]`;
+      document.getElementById('pProgressTxt').textContent = `${pExam.idx + 1} / ${tot}`;
 
       pExam.qStartMs = Date.now();
-      pExam.remSec = item.limitSec;
       updateTimerUI(item.limitSec, item.limitSec);
 
       pTimerId = setInterval(() => {
@@ -726,7 +684,7 @@
         updateTimerUI(left, item.limitSec);
         if (left <= 0) {
           clearInterval(pTimerId);
-          choosePsychAnswer(-1); // Auto-gugur jika habis waktu!
+          choosePsychAnswer(-1);
         }
       }, 250);
 
@@ -741,7 +699,7 @@
     }
 
     function updateTimerUI(left, total) {
-      document.getElementById('pTimerTxt').textContent = `⏱️ ${left}d`;
+      document.getElementById('pTimerTxt').textContent = `${left}s`;
       document.getElementById('pTimerBar').style.width = `${Math.round((left / total) * 100)}%`;
     }
 
@@ -756,19 +714,18 @@
       } else {
         document.getElementById('pTimerWrap').classList.add('hidden');
         const body = document.getElementById('pExamBody');
-        body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8">⚡ Memverifikasi kunci server &amp; menghitung Moving Average di Google Sheets...</p>`;
+        body.innerHTML = `<p class="text-center text-purple-200 animate-pulse py-8 font-hud tracking-wider uppercase">Memproses hasil evaluasi...</p>`;
         try {
-          const res = await callGAS('SUBMIT_PSYCH_TEST', { token: pExam.token, responses: pExam.responses });
+          const res = await callEndpoint('SUBMIT_PSYCH_TEST', { token: pExam.token, responses: pExam.responses });
           state = res.data;
           localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
           renderAll();
           body.innerHTML = `
-            <div class="p-4 rounded-xl bg-purple-950/70 border border-fuchsia-400/50 space-y-2 text-center">
-              <p class="text-xs font-hud uppercase tracking-widest text-emerald-300">✓ KALIBRASI OBJEKTIF BERHASIL</p>
+            <div class="p-5 rounded-xl bg-purple-950/70 border border-fuchsia-400/50 space-y-2 text-center">
+              <p class="text-xs font-hud uppercase tracking-[0.25em] text-emerald-300">SELESAI</p>
               <h4 class="font-solo text-xl font-bold text-white">${escHtml(res.summary.headline)}</h4>
-              <p class="text-xs text-purple-200 leading-relaxed">${escHtml(res.summary.detail)}</p>
-              <p class="text-sm font-hud font-bold text-fuchsia-300 pt-1">+${res.summary.xpGain} XP Ditambahkan ke Karakter!</p>
-              <button onclick="abortPsychExam()" class="mt-3 px-6 py-2 rounded-lg font-bold text-xs uppercase bg-purple-600 hover:bg-purple-500 text-white">Tutup &amp; Lihat Ability Graph</button>
+              <p class="text-sm font-hud font-bold text-fuchsia-300 pt-1">+${res.summary.xpGain} EXP</p>
+              <button onclick="abortPsychExam()" class="mt-3 px-6 py-2 rounded-lg font-bold text-xs uppercase bg-purple-600 hover:bg-purple-500 text-white">Tutup</button>
             </div>`;
         } catch (err) {
           body.innerHTML = `<div class="p-4 rounded bg-rose-950/60 text-rose-200">${escHtml(err.message)}</div>`;
@@ -784,7 +741,7 @@
     }
 
     // ========================================================================
-    // MODUL KULIAH, PK 1-5 & TAMBAH BIDANG
+    // MODUL KOMPETENSI & BIDANG BARU
     // ========================================================================
 
     function switchRadar(tab) {
@@ -802,11 +759,11 @@
     function openDomainModal(idBidang) {
       const d = state.domains.find(x => x.id_bidang === idBidang);
       if (!d) return;
-      document.getElementById('modalDomainGroup').textContent = `${d.grup} • RATA-RATA ${d.skor_rata}%`;
+      document.getElementById('modalDomainGroup').textContent = `PENGUASAAN ${d.skor_rata}%`;
       document.getElementById('modalDomainTitle').textContent = `${d.icon} ${d.nama_bidang}`;
 
       const delBtn = d.id_bidang.startsWith('TB')
-        ? `<button onclick="removeDomain('${d.id_bidang}')" class="mt-3 text-xs text-rose-400 hover:underline">🗑️ Hapus Bidang Tambahan Ini</button>`
+        ? `<button onclick="removeDomain('${d.id_bidang}')" class="mt-3 text-xs text-rose-400 hover:underline">Hapus Bidang</button>`
         : '';
 
       document.getElementById('modalBody').innerHTML = d.subs.map((s, i) => `
@@ -814,11 +771,11 @@
           <div class="flex flex-wrap justify-between items-center gap-2">
             <div>
               <span class="font-semibold text-purple-100">${i + 1}. ${escHtml(s.nama_sub)}</span>
-              <span class="ml-2 text-xs font-hud px-2 py-0.5 rounded ${s.lulus ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-purple-950 text-purple-300'}">${s.skor}% ${s.lulus ? '✓ LULUS' : ''}</span>
+              <span class="ml-2 text-xs font-hud px-2 py-0.5 rounded ${s.lulus ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-purple-950 text-purple-300'}">${s.skor}%</span>
             </div>
             <div class="flex gap-2">
-              <button onclick="viewMateriWeb('${s.id_sub}')" class="px-2.5 py-1 rounded text-xs bg-purple-900/70 hover:bg-purple-700 border border-purple-400/40">📖 Materi AI</button>
-              <button onclick="startQuizWeb('${s.id_sub}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-fuchsia-700/80 hover:bg-fuchsia-600 border border-fuchsia-300/40">⚔️ Tes (5 Soal)</button>
+              <button onclick="viewMateriWeb('${s.id_sub}')" class="px-3 py-1 rounded text-xs bg-purple-900/70 hover:bg-purple-700 border border-purple-400/40">Materi</button>
+              <button onclick="startQuizWeb('${s.id_sub}')" class="px-3 py-1 rounded text-xs font-semibold bg-fuchsia-700/80 hover:bg-fuchsia-600 border border-fuchsia-300/40">Ujian</button>
             </div>
           </div>
           <div id="subBox_${s.id_sub}" class="hidden pt-2 border-t border-purple-500/20 text-xs whitespace-pre-wrap text-purple-100/90 leading-relaxed"></div>
@@ -836,19 +793,19 @@
     async function viewMateriWeb(idSub) {
       const box = document.getElementById('subBox_' + idSub);
       box.classList.remove('hidden');
-      box.textContent = '⏳ Mengambil / menyusun modul materi dengan Gemini Lite...';
+      box.textContent = 'Memuat materi...';
       try {
-        const res = await callGAS('GET_OR_GEN_MATERI', { idSub });
+        const res = await callEndpoint('GET_OR_GEN_MATERI', { idSub });
         box.innerHTML = escHtml(res.materi).replace(/\*\*([^*]+)\*\*/g, '<b class="text-fuchsia-300">$1</b>');
-      } catch (e) { box.textContent = '⚠️ ' + e.message; }
+      } catch (e) { box.textContent = e.message; }
     }
 
     async function startQuizWeb(idSub) {
       const box = document.getElementById('subBox_' + idSub);
       box.classList.remove('hidden');
-      box.textContent = '⚔️ Menyusun 5 soal studi kasus di server...';
+      box.textContent = 'Menyiapkan soal ujian...';
       try {
-        const res = await callGAS('GEN_QUIZ', { idSub });
+        const res = await callEndpoint('GEN_QUIZ', { idSub });
         activeSubQuiz = { token: res.quizPack.token, idSub, questions: res.quizPack.questions, answers: [] };
         box.innerHTML = activeSubQuiz.questions.map((q, qi) => `
           <div class="mb-3 p-2.5 rounded bg-purple-950/40 border border-purple-500/20 whitespace-normal">
@@ -861,33 +818,31 @@
                 </label>`).join('')}
             </div>
           </div>`).join('') +
-          `<button onclick="submitWebQuiz('${idSub}')" class="w-full py-2 rounded-lg font-bold bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">⚡ Kumpulkan Jawaban ke Server</button>`;
-      } catch (e) { box.textContent = '⚠️ ' + e.message; }
+          `<button onclick="submitWebQuiz('${idSub}')" class="w-full py-2 rounded-lg font-bold bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">Selesai &amp; Kumpulkan</button>`;
+      } catch (e) { box.textContent = e.message; }
     }
 
     async function submitWebQuiz(idSub) {
       const box = document.getElementById('subBox_' + idSub);
-      box.innerHTML = `⏳ Memeriksa jawaban di server GAS...`;
+      box.textContent = 'Memproses hasil ujian...';
       try {
-        const res = await callGAS('SUBMIT_QUIZ_ANSWERS', { token: activeSubQuiz.token, answers: activeSubQuiz.answers });
+        const res = await callEndpoint('SUBMIT_QUIZ_ANSWERS', { token: activeSubQuiz.token, answers: activeSubQuiz.answers });
         state = res.data;
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         renderAll();
         const r = res.result;
-        box.innerHTML = `<div class="p-3 rounded bg-purple-900/50 border border-purple-400 text-purple-100 whitespace-normal">⚡ <b>SKOR UJIAN: ${r.skorBaru}/100</b> | Penguasaan Terkalibrasi: <b>${r.skorSimpan}%</b> • +${r.xpGain} XP!</div>`;
-      } catch (e) { box.textContent = '⚠️ ' + e.message; }
+        box.innerHTML = `<div class="p-3 rounded bg-purple-900/50 border border-purple-400 text-purple-100 whitespace-normal"><b>Skor: ${r.skorBaru}/100</b> • Penguasaan: <b>${r.skorSimpan}%</b> • +${r.xpGain} EXP</div>`;
+      } catch (e) { box.textContent = e.message; }
     }
-
-    function quickFillDomain(name) { document.getElementById('newDomainInput').value = name; }
 
     async function addNewDomain() {
       const inp = document.getElementById('newDomainInput');
       const btn = document.getElementById('btnAddDomain');
       const nama = inp.value.trim();
       if (!nama) return;
-      btn.disabled = true; btn.textContent = '⏳ Menyusun...';
+      btn.disabled = true; btn.textContent = 'Memproses...';
       try {
-        const res = await callGAS('ADD_DOMAIN', { namaBidang: nama, icon: '🔮' });
+        const res = await callEndpoint('ADD_DOMAIN', { namaBidang: nama, icon: '🔮' });
         state = res.data;
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         inp.value = '';
@@ -897,16 +852,16 @@
     }
 
     async function removeDomain(idBidang) {
-      if (!confirm('Hapus bidang tambahan ini beserta seluruh sub-babnya?')) return;
+      if (!confirm('Hapus bidang ini beserta seluruh sub-kompetensinya?')) return;
       try {
-        const res = await callGAS('DELETE_DOMAIN', { idBidang });
+        const res = await callEndpoint('DELETE_DOMAIN', { idBidang });
         state = res.data;
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         closeSubModal(); renderAll();
       } catch (e) { alert(e.message); }
     }
 
-    // IDENTITAS NON-SKOR & KONFIGURASI
+    // PROFIL & PENGATURAN
     function handleAvatarUpload(ev) {
       const file = ev.target.files[0];
       if (!file) return;
@@ -948,7 +903,7 @@
       renderAll(); closeIdentityModal();
       if (localStorage.getItem('sl_gas_url')) {
         try {
-          const res = await callGAS('UPDATE_IDENTITY', { fields });
+          const res = await callEndpoint('UPDATE_IDENTITY', { fields });
           state = res.data;
           localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
           renderAll();
@@ -956,10 +911,15 @@
       }
     }
 
+    function toggleUrlMask() {
+      const el = document.getElementById('cfgGasUrl');
+      el.type = el.type === 'password' ? 'url' : 'password';
+    }
     function openConfigModal() {
-      document.getElementById('cfgGasUrl').value = localStorage.getItem('sl_gas_url') || '';
+      const el = document.getElementById('cfgGasUrl');
+      el.type = 'password';
+      el.value = localStorage.getItem('sl_gas_url') || '';
       document.getElementById('cfgPin').value = localStorage.getItem('sl_gas_pin') || '';
-      document.getElementById('cfgModel').value = state.profile.configured_ai_model || 'gemini-3.5-flash-lite';
       const m = document.getElementById('configModal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -970,26 +930,16 @@
     async function saveConfigAndSync() {
       const url = document.getElementById('cfgGasUrl').value.trim();
       const pin = document.getElementById('cfgPin').value.trim();
-      const chosenModel = document.getElementById('cfgModel').value;
       localStorage.setItem('sl_gas_url', url);
       localStorage.setItem('sl_gas_pin', pin);
       closeConfigModal();
-      if (url) {
-        try {
-          const res = await callGAS('SET_MODEL', { model: chosenModel });
-          state = res.data;
-          localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
-          document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-400';
-          document.getElementById('syncText').textContent = 'Tersambung ke GAS & Bot Telegram';
-          renderAll();
-        } catch (e) { alert(e.message); }
-      }
+      await syncData(true);
     }
 
     async function resetPsychToZero() {
-      if (!confirm('Reset skor MBTI, IQ, EQ, dan AQ lama menjadi 0 / UNCALIBRATED di Google Sheets? (Data mata kuliah & PK tidak akan terhapus)')) return;
+      if (!confirm('Reset seluruh kalibrasi psikometrik (MBTI, IQ, EQ, AQ) ke posisi awal?')) return;
       try {
-        const res = await callGAS('RESET_PSYCHOMETRICS');
+        const res = await callEndpoint('RESET_PSYCHOMETRICS');
         state = res.data;
         localStorage.setItem('sl_ability_cache_v3', JSON.stringify(state));
         closeConfigModal();
@@ -1001,9 +951,15 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    // AUTO-SYNC SAAT PINDAH PERANGKAT / BUKA KEMBALI APLIKASI
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncData(false);
+    });
+    window.addEventListener('focus', () => syncData(false));
+
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     renderAll();
-    syncWithGAS(false);
+    syncData(false);
   </script>
 </body>
 </html>
